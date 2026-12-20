@@ -77,6 +77,21 @@ header.nav.stuck .bar{background:rgba(20,15,28,.72);border-color:var(--line);bac
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:980px){.hero .grid{grid-template-columns:1fr}.stage{min-height:600px;margin-top:20px}.hero{padding-top:128px}}
 
+
+.phone:has(.appf):before{display:none}
+.appf{position:absolute;left:0;top:0;width:390px;height:827px;border:0;background:#15111d;transform:scale(.6769);transform-origin:0 0;border-radius:0}
+.phone{background:#15111d}
+.demo-sec{text-align:center}
+.demo-sec h2 .g{background:linear-gradient(90deg,var(--v),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.swatches{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0 12px}
+.sw{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--tx);font:600 15px var(--body);cursor:pointer;transition:.2s}
+.sw i{width:26px;height:26px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.25)}
+.sw.on,.sw:hover{border-color:var(--v);background:var(--vd)}
+.demo-row{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin-top:46px}
+.demo-row figure{display:flex;flex-direction:column;align-items:center;gap:16px}
+.demo-row figcaption{font:700 17px var(--head);letter-spacing:-.01em}
+.demo-row figcaption small{display:block;font:500 13.5px var(--body);color:var(--dim);margin-top:2px}
+.demo-note{color:var(--dim);font-size:14px;margin-top:22px}
 /* phone */
 .phone{position:relative;width:282px;height:578px;border-radius:46px;background:#0b0810;border:9px solid #2b2335;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1.5px rgba(255,255,255,.08) inset,0 0 80px rgba(201,147,220,.18);overflow:hidden;flex:none;transition:transform .25s ease-out}
 .phone:before{content:"";position:absolute;top:9px;left:50%;width:84px;height:22px;margin-left:-42px;background:#0b0810;border-radius:14px;z-index:20}
@@ -315,7 +330,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer nav a:hover{color:var(--t
     <div class="bar">
       <a class="brand" href="#top" aria-label="Abhaya home"><svg><use href="#logo"/></svg>Abhaya</a>
       <nav class="links" id="links">
-        <a href="#features">Features</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#life">Daily life</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
+        <a href="#features">Features</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#life">Daily life</a><a href="#app">Live app</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
       </nav>
       <div style="display:flex;align-items:center;gap:6px">
         <a class="btn p sm" href="#get">Get the app <svg class="i"><use href="#i-arrow"/></svg></a>
@@ -349,36 +364,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer nav a:hover{color:var(--t
 
     <div class="stage" id="stage">
       <div class="halo"></div><div class="halo h2"></div>
-      <div class="phone" id="heroPhone">
-        <div class="scr">
-          <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
-          <div class="map">
-            <svg viewBox="0 0 264 560" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">
-              <rect width="264" height="560" fill="#15111d"/>
-              <path d="M-10 90C60 70 120 110 190 80S260 60 280 70V0H-10z" fill="#1b2a2c" opacity=".7"/>
-              <path d="M150 560c10-70 40-110 120-130V560z" fill="#1b2a2c" opacity=".7"/>
-              <g fill="none" stroke="#2a2335" stroke-width="9" stroke-linecap="round">
-                <path d="M-10 300C70 280 110 240 170 160S250 80 280 60"/><path d="M40 -10C60 100 80 200 60 300S50 480 70 570"/><path d="M-10 420C80 400 160 430 280 380"/><path d="M200 -10C190 80 210 200 190 320S220 480 230 570"/>
-              </g>
-              <g fill="none" stroke="#352c42" stroke-width="3" stroke-linecap="round">
-                <path d="M-10 190H280M-10 360H280M120 -10V570M10 470H280"/>
-              </g>
-              <path d="M30 330C70 300 90 260 120 250S170 190 200 160" fill="none" stroke="#c993dc" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity=".8"/>
-              <circle cx="132" cy="360" r="62" fill="#c993dc" fill-opacity=".13" stroke="#c993dc" stroke-width="2.2"/>
-              <circle cx="132" cy="360" r="62" fill="none" stroke="#c993dc" stroke-width="9" opacity=".12"/>
-              <circle cx="132" cy="360" r="5" fill="#c993dc"/>
-              <text x="132" y="360" font-size="24" text-anchor="middle" dy="-14">🏠</text>
-            </svg>
-            <div class="av a1 mv1"><span>M</span></div>
-            <div class="av a2 mv2"><span>D</span></div>
-            <div class="av a3" style="left:138px;top:372px"><span>R</span></div>
-          </div>
-          <div class="hdr"><div class="rd"><svg class="i"><use href="#i-menu"/></svg></div><div class="chip"><span class="dot"></span>Our Family</div><div class="rd"><svg class="i"><use href="#i-bell"/></svg></div></div>
-          <div class="sos">SOS</div>
-          <div class="tools"><i><svg class="i"><use href="#i-locate"/></svg></i><i><svg class="i"><use href="#i-users"/></svg></i><i><svg class="i"><use href="#i-layers"/></svg></i><i><svg class="i"><use href="#i-walk"/></svg></i><i><svg class="i"><use href="#i-mic"/></svg></i></div>
-          <div class="tabs"><div class="on"><svg class="i"><use href="#i-pin"/></svg>Location</div><div><svg class="i"><use href="#i-home"/></svg>Places</div><div><svg class="i"><use href="#i-hist"/></svg>History</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div></div>
-        </div>
-      </div>
+      <div class="phone" id="heroPhone"><iframe class="appf" title="Abhaya app preview" src="app/index.html?demo=1&amp;go=/map&amp;theme=violet"></iframe></div>
       <div class="float f1"><span class="ic" style="background:rgba(111,227,181,.16);color:var(--mint)">🏠</span><div><b>Mom reached Home</b>Just now · battery 82%</div></div>
       <div class="float f2"><span class="ic" style="background:rgba(255,107,107,.16);color:var(--coral)"><svg class="i"><use href="#i-sos"/></svg></span><div><b>SOS · one tap</b>Everyone is alerted</div></div>
       <div class="float f3"><span class="ic" style="background:rgba(246,199,92,.16);color:var(--gold)"><svg class="i"><use href="#i-walk"/></svg></span><div><b>Safe Walk on</b>Arrive by 7:30 pm</div></div>
@@ -447,15 +433,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer nav a:hover{color:var(--t
           <li class="rv d3"><svg class="i"><use href="#i-check"/></svg>History of the last 30 days, day by day, with stops marked on the trail.</li>
         </ul>
       </div>
-      <div class="vis rv d1"><div class="phone"><div class="scr">
-        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
-        <svg viewBox="0 0 264 560" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0"><rect width="264" height="560" fill="#15111d"/><g fill="none" stroke="#2a2335" stroke-width="9" stroke-linecap="round"><path d="M-10 250C70 240 120 200 280 120"/><path d="M60 -10C70 150 70 300 50 570"/><path d="M-10 400C100 380 200 420 280 360"/></g><path d="M40 440C70 360 90 300 130 250S210 160 220 120" fill="none" stroke="#7cc4f5" stroke-width="5" stroke-linecap="round"/><path d="M40 440C70 360 90 300 130 250S210 160 220 120" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 7" stroke-linecap="round"/><circle cx="40" cy="440" r="8" fill="#6fe3b5" stroke="#fff" stroke-width="3"/><circle cx="220" cy="120" r="8" fill="#ff6b6b" stroke="#fff" stroke-width="3"/></svg>
-        <div class="hdr"><div class="rd"><svg class="i"><use href="#i-arrow" style="transform:scaleX(-1);transform-origin:center"/></svg></div><div class="chip">Route to Dad</div><div class="rd"></div></div>
-        <div class="sheet"><div class="grab"></div>
-          <div class="row"><div class="ab" style="background:var(--gold)">D</div><div><b>Dad</b><small>Driving · 32 km/h</small></div><div class="r">Updated now<br>Battery<span class="bat"><i></i></span></div></div>
-          <div style="display:flex;gap:8px;margin:6px 0 12px"><div class="big" style="font-size:30px">8.4 <span style="font-size:14px;color:var(--dim);font-weight:600">km</span></div><div style="margin-left:auto;color:var(--dim);font-size:11.5px;text-align:right">by road<br><b style="color:var(--tx)">≈ 19 min</b></div></div>
-          <div style="display:flex;gap:8px"><div class="btn2" style="flex:1;background:rgba(201,147,220,.18);color:var(--v)">Locate</div><div class="btn2" style="flex:1;background:rgba(255,255,255,.07)">History</div><div class="btn2" style="flex:1;background:var(--v);color:#1a0f22">Track</div></div>
-        </div></div></div></div>
+      <div class="vis rv d1"><div class="phone"><iframe class="appf" title="Abhaya app preview" src="app/index.html?demo=1&amp;go=/map&amp;theme=ocean" loading="lazy"></iframe></div></div>
     </div>
 
     <!-- 2 SOS -->
@@ -470,14 +448,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer nav a:hover{color:var(--t
           <li class="rv d3"><svg class="i"><use href="#i-check"/></svg>Mark it resolved and everyone is told you’re safe.</li>
         </ul>
       </div>
-      <div class="vis rv d1" style="--c:var(--coral)"><div class="phone"><div class="scr">
-        <div class="sosfull"><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
-          <div style="font-weight:700;color:#ffb3b3;font-size:12px;letter-spacing:.12em">EMERGENCY</div>
-          <div class="sosbtn">SOS</div>
-          <div class="big" style="font-size:22px">Alert sent to 4 people</div>
-          <div style="color:#e8b9bd;font-size:12px">Live location is being shared.<br>Torch signal is on.</div>
-          <div style="display:flex;gap:8px;margin-top:8px"><div class="btn2" style="background:rgba(255,255,255,.12);padding:11px 22px">I’m safe</div><div class="btn2" style="background:#fff;color:#7a1620;padding:11px 22px">Call 112</div></div>
-        </div></div></div></div>
+      <div class="vis rv d1" style="--c:var(--coral)"><div class="phone"><iframe class="appf" title="Abhaya app preview" src="app/index.html?demo=1&amp;go=/alerts&amp;theme=rose" loading="lazy"></iframe></div></div>
     </div>
 
     <!-- 3 Places -->
@@ -492,16 +463,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer nav a:hover{color:var(--t
           <li class="rv d3"><svg class="i"><use href="#i-check"/></svg>Low battery and “no update for a while” alerts, too.</li>
         </ul>
       </div>
-      <div class="vis rv d1" style="--c:var(--mint)"><div class="phone"><div class="scr">
-        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
-        <svg viewBox="0 0 264 560" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0"><rect width="264" height="560" fill="#15111d"/><g fill="none" stroke="#2a2335" stroke-width="9" stroke-linecap="round"><path d="M-10 200C80 190 160 150 280 100"/><path d="M80 -10C100 150 90 320 120 570"/><path d="M-10 330C100 320 200 360 280 300"/></g></svg>
-        <div class="pl" style="left:34px;top:110px;width:110px;height:110px;border-color:var(--v);background:rgba(201,147,220,.14)"><em>🏠</em></div>
-        <div class="pl" style="left:150px;top:230px;width:76px;height:76px;border-color:var(--mint);background:rgba(111,227,181,.13)"><em>🏫</em></div>
-        <div class="av a3" style="left:84px;top:150px"><span>M</span></div>
-        <div class="sheet" style="padding-bottom:16px"><div class="grab"></div>
-          <div class="row"><div class="ab" style="background:rgba(201,147,220,.2);font-size:18px">🏠</div><div><b>Home</b><small>Home · 200 m · Enter &amp; leave</small></div><div class="r" style="color:var(--mint);font-weight:700">Inside now</div></div>
-          <div class="row"><div class="ab" style="background:rgba(111,227,181,.2);font-size:18px">🏫</div><div><b>School</b><small>School · 150 m · Enter only</small></div><div class="r">Nobody inside</div></div>
-        </div></div></div></div>
+      <div class="vis rv d1" style="--c:var(--mint)"><div class="phone"><iframe class="appf" title="Abhaya app preview" src="app/index.html?demo=1&amp;go=/places&amp;theme=mint" loading="lazy"></iframe></div></div>
     </div>
 
     <!-- 4 Safe walk + walkie -->
@@ -516,22 +478,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer nav a:hover{color:var(--t
           <li class="rv d3"><svg class="i"><use href="#i-check"/></svg>Voice and video calls inside the circle when you want to see a face.</li>
         </ul>
       </div>
-      <div class="vis rv d1" style="--c:var(--gold)"><div class="phone"><div class="scr">
-        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
-        <div style="position:absolute;inset:60px 16px 90px;display:flex;flex-direction:column;gap:14px">
-          <div style="padding:18px;border-radius:22px;background:linear-gradient(145deg,#3a2a14,#201710);border:1px solid rgba(246,199,92,.3)">
-            <div style="display:flex;align-items:center;gap:8px;color:var(--gold);font-weight:700;font-size:12px"><svg class="i"><use href="#i-walk"/></svg>SAFE WALK ON</div>
-            <div class="big" style="font-size:46px;margin:6px 0 2px">12:40</div><div style="color:#cfc09a;font-size:12px">to reach <b style="color:#fff">Home</b> · 7:30 pm</div>
-            <div style="display:flex;gap:8px;margin-top:14px"><div class="btn2" style="flex:1;background:var(--gold);color:#241a08">I’m safe</div><div class="btn2" style="flex:1;background:rgba(255,255,255,.1)">+10 min</div></div>
-          </div>
-          <div style="padding:16px;border-radius:22px;background:var(--card);border:1px solid var(--line)">
-            <div style="font-weight:700;font-size:12px;color:var(--v);display:flex;gap:7px;align-items:center"><svg class="i"><use href="#i-mic"/></svg>WALKIE-TALKIE</div>
-            <div class="wave" style="margin:10px 0 4px;height:34px"><i style="height:30%;animation-delay:0s"></i><i style="height:80%;animation-delay:.1s"></i><i style="height:50%;animation-delay:.2s"></i><i style="height:100%;animation-delay:.3s"></i><i style="height:60%;animation-delay:.4s"></i><i style="height:90%;animation-delay:.5s"></i><i style="height:40%;animation-delay:.6s"></i><i style="height:75%;animation-delay:.7s"></i><i style="height:35%;animation-delay:.8s"></i><i style="height:85%;animation-delay:.9s"></i><i style="height:55%;animation-delay:.2s"></i><i style="height:95%;animation-delay:.45s"></i><i style="height:40%;animation-delay:.65s"></i></div>
-            <div style="color:var(--dim);font-size:11px">Mom · 0:08 · “Reaching in five minutes”</div>
-          </div>
-        </div>
-        <div class="tabs"><div class="on"><svg class="i"><use href="#i-pin"/></svg>Location</div><div><svg class="i"><use href="#i-home"/></svg>Places</div><div><svg class="i"><use href="#i-hist"/></svg>History</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div></div>
-      </div></div></div>
+      <div class="vis rv d1" style="--c:var(--gold)"><div class="phone"><iframe class="appf" title="Abhaya app preview" src="app/index.html?demo=1&amp;go=/circle&amp;theme=sunset" loading="lazy"></iframe></div></div>
     </div>
   </div>
 </section>
@@ -551,24 +498,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer nav a:hover{color:var(--t
           <li class="rv d3"><svg class="i"><use href="#i-check"/></svg>A shared calendar with festivals and ekadashi dates for your city.</li>
         </ul>
       </div>
-      <div class="vis rv d1" style="--c:var(--sky)"><div class="phone"><div class="scr">
-        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
-        <div style="position:absolute;inset:50px 14px 14px;display:flex;flex-direction:column;gap:12px">
-          <div style="display:flex;align-items:baseline;justify-content:space-between"><div class="big" style="font-size:24px">Today</div><span style="color:var(--dim);font-size:11.5px;font-weight:600">3 of 5 done</span></div>
-          <div style="padding:6px 14px;border-radius:20px;background:var(--card)">
-            <div class="row" style="padding:8px 0"><span style="width:20px;height:20px;border-radius:7px;background:var(--mint);display:grid;place-items:center;color:#10241b;flex:none"><svg class="i" style="font-size:13px;stroke-width:3"><use href="#i-check"/></svg></span><b style="text-decoration:line-through;color:var(--dim)">Morning walk</b></div>
-            <div class="row" style="padding:8px 0"><span style="width:20px;height:20px;border-radius:7px;background:var(--mint);display:grid;place-items:center;color:#10241b;flex:none"><svg class="i" style="font-size:13px;stroke-width:3"><use href="#i-check"/></svg></span><b style="text-decoration:line-through;color:var(--dim)">Call Nani</b></div>
-            <div class="row" style="padding:8px 0"><span style="width:20px;height:20px;border-radius:7px;border:2px solid var(--v);flex:none"></span><b>Pay light bill</b><span style="margin-left:auto;background:var(--gold);color:#241a08;border-radius:8px;padding:2px 8px;font-size:10.5px;font-weight:800">6 pm</span></div>
-          </div>
-          <div style="padding:14px;border-radius:20px;background:#12202c;display:flex;align-items:center;gap:14px">
-            <svg viewBox="0 0 62 62" width="58" height="58"><circle cx="31" cy="31" r="25" fill="none" stroke="#25435a" stroke-width="8"/><circle cx="31" cy="31" r="25" fill="none" stroke="#6EC8FF" stroke-width="8" stroke-linecap="round" stroke-dasharray="98 157" transform="rotate(-90 31 31)"/><path d="M31 21c5 6 7 9 7 12a7 7 0 0 1-14 0c0-3 2-6 7-12z" fill="#6EC8FF"/></svg>
-            <div style="flex:1"><b style="font-size:14px">Neer</b><div style="color:#9fc3dd;font-size:11.5px;margin-bottom:6px">1,250 of 2,000 ml</div><div class="prog"><i style="width:62%"></i></div></div>
-          </div>
-          <div style="padding:14px;border-radius:20px;background:var(--card)">
-            <div style="display:flex;justify-content:space-between;margin-bottom:8px"><b style="font-size:13px">December</b><span style="color:var(--gold);font-size:11px;font-weight:700">🪔 Ekadashi · 23</span></div>
-            <div class="calg"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><b>15</b><b class="m">16</b><b>17</b><b>18</b><b class="g">19</b><b class="t">20</b><b>21</b><b>22</b><b class="g">23</b><b>24</b><b class="m">25</b><b>26</b><b>27</b><b>28</b></div>
-          </div>
-        </div><div class="tabs"><div><svg class="i"><use href="#i-pin"/></svg>Location</div><div><svg class="i"><use href="#i-home"/></svg>Places</div><div><svg class="i"><use href="#i-hist"/></svg>History</div><div class="on"><svg class="i"><use href="#i-users"/></svg>Circle</div></div></div></div></div>
+      <div class="vis rv d1" style="--c:var(--sky)"><div class="phone"><iframe class="appf" title="Abhaya app preview" src="app/index.html?demo=1&amp;go=/todo&amp;theme=night" loading="lazy"></iframe></div></div>
     </div>
 
     <div style="text-align:center;margin-top:clamp(70px,9vw,110px)"><div class="eyebrow rv" style="justify-content:center">And there’s more</div>
@@ -585,6 +515,17 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer nav a:hover{color:var(--t
 </section>
 
 <!-- ============ PRIVACY ============ -->
+<section id="app" class="demo-sec">
+  <div class="wrap">
+    <div class="eyebrow">THE REAL APP</div>
+    <h2>This is <span class="g">Abhaya</span>, live.</h2>
+    <p style="color:var(--dim);max-width:640px;margin:14px auto 0">Not a mock-up. These are the actual app screens running with sample family data. Scroll, tap and try them, then pick your colour.</p>
+    <div class="swatches" id="swatches"><button class="sw on" data-t="violet" data-p="#c993dc" data-p2="#b36fd0" data-tint="#3b2147"><i style="background:#c993dc"></i>Violet</button><button class="sw" data-t="rose" data-p="#ff9fbf" data-p2="#ec7aa3" data-tint="#4a2236"><i style="background:#ff9fbf"></i>Rose</button><button class="sw" data-t="ocean" data-p="#7cc4f5" data-p2="#4fa8e6" data-tint="#1e3a52"><i style="background:#7cc4f5"></i>Ocean</button><button class="sw" data-t="mint" data-p="#7fdcb0" data-p2="#4fc48f" data-tint="#1f4030"><i style="background:#7fdcb0"></i>Mint</button><button class="sw" data-t="sunset" data-p="#ffc069" data-p2="#f59e3a" data-tint="#4a3317"><i style="background:#ffc069"></i>Sunset</button><button class="sw" data-t="night" data-p="#9db4ff" data-p2="#7b95f0" data-tint="#242e5c"><i style="background:#9db4ff"></i>Night</button></div>
+    <div class="demo-row"><figure class="rv"><div class="phone"><iframe class="appf" title="Live map" loading="lazy" src="app/index.html?demo=1&amp;go=/map&amp;theme=violet"></iframe></div><figcaption>Live map<small>Everyone on one map, with battery</small></figcaption></figure><figure class="rv"><div class="phone"><iframe class="appf" title="Places" loading="lazy" src="app/index.html?demo=1&amp;go=/places&amp;theme=violet"></iframe></div><figcaption>Places<small>Saved circles, alerts on arrive and leave</small></figcaption></figure><figure class="rv"><div class="phone"><iframe class="appf" title="History" loading="lazy" src="app/index.html?demo=1&amp;go=/history&amp;theme=violet"></iframe></div><figcaption>History<small>Replay any day, trip by trip</small></figcaption></figure><figure class="rv"><div class="phone"><iframe class="appf" title="Neer" loading="lazy" src="app/index.html?demo=1&amp;go=/neer&amp;theme=violet"></iframe></div><figcaption>Neer<small>Water tracker your family can see</small></figcaption></figure><figure class="rv"><div class="phone"><iframe class="appf" title="Calendar" loading="lazy" src="app/index.html?demo=1&amp;go=/calendar&amp;theme=violet"></iframe></div><figcaption>Calendar<small>Birthdays, festivals and plans</small></figcaption></figure><figure class="rv"><div class="phone"><iframe class="appf" title="Kharcha" loading="lazy" src="app/index.html?demo=1&amp;go=/kharcha&amp;theme=violet"></iframe></div><figcaption>Kharcha<small>Daily expenses in one place</small></figcaption></figure><figure class="rv"><div class="phone"><iframe class="appf" title="To-do" loading="lazy" src="app/index.html?demo=1&amp;go=/todo&amp;theme=violet"></iframe></div><figcaption>To-do<small>Shared tasks with reminders</small></figcaption></figure><figure class="rv"><div class="phone"><iframe class="appf" title="Timetable" loading="lazy" src="app/index.html?demo=1&amp;go=/timetable&amp;theme=violet"></iframe></div><figcaption>Timetable<small>Class schedule and bag reminders</small></figcaption></figure></div>
+    <p class="demo-note">Sample data only: Aarav, Mom, Dad and Anaya are made-up names.</p>
+  </div>
+</section>
+
 <section id="privacy">
   <div class="wrap">
     <div class="eyebrow rv">Privacy first</div>
@@ -683,6 +624,22 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer nav a:hover{color:var(--t
         if(rows[0].version_name)document.getElementById('apkt').textContent="Download for Android · v"+rows[0].version_name;
       }
     }).catch(function(){});
+})();
+</script>
+
+<script>
+(function(){
+  var fr=function(){return document.querySelectorAll('iframe.appf')};
+  var cur='violet';
+  function send(t){fr().forEach(function(f){try{f.contentWindow.postMessage({abhayaTheme:t},'*')}catch(e){}})}
+  document.querySelectorAll('.sw').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.sw').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    cur=b.dataset.t;var r=document.documentElement.style;
+    r.setProperty('--v',b.dataset.p);r.setProperty('--v2',b.dataset.p2);r.setProperty('--vd',b.dataset.tint);
+    send(cur);
+  })});
+  // iframes that finish loading later pick up the chosen colour
+  document.addEventListener('load',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('appf')&&cur!=='violet'){setTimeout(function(){send(cur)},900)}},true);
 })();
 </script>
 </body>
