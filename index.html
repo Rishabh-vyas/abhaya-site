@@ -356,6 +356,22 @@ body{background:color-mix(in oklab,#0b0a10 94%,var(--v))}
 .dt.on{border-color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--v) 45%,transparent)}
 @media(max-width:480px){.dock{gap:6px;padding:7px 9px}.dock .dl{display:none}.dt{width:26px;height:26px}}
 footer{padding-bottom:96px}
+/* ===== mobile polish ===== */
+@media(max-width:560px){
+  .float{display:none}
+  #heroPhone{--s:.7}.phone{--s:.68}
+  .stage{min-height:620px;margin-top:6px}
+  .tstop{gap:18px;padding:26px 0}
+  .tnode{width:42px;height:42px;font-size:18px}
+  .th{font-size:30px}
+  .tl li{padding:13px 14px;font-size:15px}
+  .tlabel{font-size:13px}
+  section{padding:56px 0}
+  .dock{bottom:12px;padding:6px 8px;transition:padding .2s}
+  .dock:not(.open) .dt:not(.on),.dock:not(.open) .dl{display:none}
+  .dock:not(.open):after{content:"Theme";font:700 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:0 8px 0 2px}
+  .dock.open{box-shadow:0 14px 44px rgba(0,0,0,.7)}
+}
 
 </style>
 </head>
@@ -721,7 +737,11 @@ footer{padding-bottom:96px}
     pushFrames(); tourTick();
     if(save){try{localStorage.setItem('abhaya_theme',m)}catch(e){}}
   }
-  dts.forEach(function(d){d.addEventListener('click',function(){setMode(d.dataset.t,true)})});
+  var dock=document.getElementById('dock'),small=matchMedia('(max-width:560px)');
+  dts.forEach(function(d){d.addEventListener('click',function(e){
+    if(small.matches&&!dock.classList.contains('open')){dock.classList.add('open');e.stopPropagation();return}
+    setMode(d.dataset.t,true);dock.classList.remove('open')})});
+  document.addEventListener('click',function(e){if(!dock.contains(e.target))dock.classList.remove('open')});
 
   // frames: send theme once the embedded app has mounted
   document.addEventListener('load',function(e){var f=e.target;if(!f||!f.classList||!f.classList.contains('appf'))return;
