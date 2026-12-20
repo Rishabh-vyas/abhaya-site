@@ -401,7 +401,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.6 ui-monospace,SFMo
 'use strict';
 var SUPA='https://otinjebvrzafsnyoioyy.supabase.co';
 var KEY='sb_publishable_kKRcJ4OHQ3X4u4iCBcPPBQ_0TRNNEXC';
-var DEMO=/[?&]demo=1/.test(location.search);
+var DEMO=false;
 var $=function(i){return document.getElementById(i)};
 var qsa=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var S={view:'overview',sess:null,cache:{},timer:null,live:false,J:{},jn:0,seq:0,opts:{}};
@@ -448,7 +448,6 @@ function saveSess(j){S.sess={access_token:j.access_token,refresh_token:j.refresh
 function auth(path,body){return fetch(SUPA+'/auth/v1/'+path,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error_description||j.msg||j.message||('Error '+r.status));return j})})}
 function refresh(){if(!S.sess||!S.sess.refresh_token)return Promise.reject(new Error('Session expired'));return auth('token?grant_type=refresh_token',{refresh_token:S.sess.refresh_token}).then(saveSess)}
 function rpc(fn,args){
-  if(DEMO)return new Promise(function(res){setTimeout(function(){res(demo(fn,args||{}))},120)});
   function call(){return fetch(SUPA+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+S.sess.access_token,'Content-Type':'application/json'},body:JSON.stringify(args||{})})}
   var p=(S.sess&&Date.now()>S.sess.exp)?refresh().then(call):call();
   return p.then(function(r){if(r.status===401)return refresh().then(call);return r}).then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error((j&&(j.message||j.hint))||('Error '+r.status));e.code=j&&j.code;throw e}return j})});
@@ -743,7 +742,6 @@ function openTable(name){
 
 /* ---------- announce ---------- */
 function fnCall(action,payload){
-  if(DEMO)return new Promise(function(res){setTimeout(function(){res(action==='history'?{items:[{subject:'Abhaya has a new website and a new app (v3.97)',date:new Date(Date.now()-36e5).toISOString(),total:12,opened:5,clicked:2,bounced:1,people:[{email:'aarav@example.com',name:'Aarav Sharma',status:'clicked',opened_at:new Date(Date.now()-3e5).toISOString()},{email:'neha@example.com',name:'Neha Sharma',status:'opened',opened_at:new Date(Date.now()-9e5).toISOString()},{email:'rohit@example.com',name:'',status:'delivered',opened_at:null},{email:'bad@example.com',name:'',status:'bounced',opened_at:null}]}]}:action==='count'?{recipients:12,without_email:2}:action==='test'?{sent:1,to:'demo@example.com'}:{sent:12,failed:0})},500)});
   function call(){return fetch(SUPA+'/functions/v1/send-announcement',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+S.sess.access_token,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({action:action},payload||{}))})}
   var p=(S.sess&&Date.now()>S.sess.exp)?refresh().then(call):call();
   return p.then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok){var e=new Error(j.error||j.message||('Error '+r.status));e.status=r.status;throw e}return j})});
@@ -858,23 +856,6 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='Escape'){palClose();closeDrawer();$('pop').classList.add('hide')}
   else if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!$('app').classList.contains('hide')){e.preventDefault();palOpen()}
 });
-
-/* ---------- demo data (?demo=1) ---------- */
-function demo(fn,a){
-  var N=['Aarav Sharma','Neha Sharma','Rohit Sharma','Anaya Sharma','Megha Vyas','Karan Joshi','Pooja Jain','Vikas Patel','Sana Khan','Dev Malhotra','Ritu Verma','Amit Rao','Isha Gupta','Nikhil Soni','Tanvi Mehta','Yash Bansal','Kavya Nair','Arjun Rathore'];
-  var now=Date.now(),H=36e5,D=864e5;
-  if(fn==='is_admin')return true;
-  if(fn==='admin_overview'){var sb=[];for(var i=29;i>=0;i--)sb.push({day:new Date(now-i*D).toISOString().slice(0,10),n:Math.max(0,Math.round(3+Math.sin(i/2.6)*2.4+((i*7)%4)))});
-    return {users_total:128,users_7d:19,users_30d:61,active_24h:74,active_7d:103,circles_total:41,members_total:156,sharing_paused:9,places_total:97,alerts_24h:63,alerts_7d:402,sos_30d:2,points_24h:38211,points_total_est:812340,stale_tracking:6,db_size_bytes:212*1048576,
-      versions:{'3.97':88,'3.90':21,'2.84':11,'unknown':8},platforms:{android:117,web:11},signups_by_day:sb,alerts_by_type_30d:{place_enter:420,place_exit:402,low_battery:140,drive_start:88,speed:31,no_update:24,sos:2},latest_release:{version_code:208,version_name:'3.97',created_at:new Date(now-2*D).toISOString()}}}
-  if(fn==='admin_users'){var rows=N.map(function(n,i){return {id:'7f3a9c1e-'+(1000+i)+'-4b2a-9d7e-c0ffee00'+(10+i),email:n.split(' ')[0].toLowerCase()+'@example.com',full_name:n,phone:i%3?'+91 98'+(10000000+i*91234):null,created_at:new Date(now-(i*4+1)*D).toISOString(),last_sign_in_at:new Date(now-i*H*7).toISOString(),provider:i%2?'google':'email',circles:i%5?1:(i%2?0:2),sharing:i%6?true:false,app_version:i%4?'3.97':'2.84',platform:i%7?'android':'web',last_seen:new Date(now-(i<4?(i+1)*70000:i<12?i*H*2.2:i*H*14)).toISOString(),battery:i%7?15+(i*13)%85:null,last_location_at:new Date(now-i*H*3).toISOString()}});
-    var q=(a.p_q||'').toLowerCase();if(q)rows=rows.filter(function(r){return (r.full_name+r.email).toLowerCase().indexOf(q)>=0});var off=a.p_offset||0,lim=a.p_limit||50;return {total:rows.length,rows:rows.slice(off,off+lim)}}
-  if(fn==='admin_circles')return {total:6,rows:['Sharma Family','Vyas Family','College Gang','Joshi Home','Office Team','Weekend Trek'].map(function(n,i){return {id:'c'+i,name:n,created_at:new Date(now-i*9*D).toISOString(),owner:N[i],members:5-(i%3),sharing:4-(i%2),places:2+i,alerts_7d:30+i*11,member_names:N.slice(i,i+5-(i%3)).map(function(x,k){return x+(k===0?' (admin)':'')}).join(', ')}})};
-  if(fn==='admin_alerts'){var TT=['place_enter','place_exit','low_battery','drive_start','sos','no_update','speed','walk_safe'];var rs=[];for(var i=0;i<60;i++){var t=TT[i%TT.length];if(!a.p_type||a.p_type===t)rs.push({id:i,created_at:new Date(now-i*H*1.7).toISOString(),type:t,title:t==='sos'?'SOS from '+N[i%6]:t==='place_enter'?N[i%8]+' reached Home':t==='place_exit'?N[i%8]+' left School':t==='low_battery'?N[i%8]+'’s battery is at 9%':t==='drive_start'?N[i%8]+' started driving':t==='speed'?N[i%8]+' is over 80 km/h':t==='walk_safe'?N[i%8]+' reached safely':N[i%8]+' has not updated',who:N[i%8],circle:['Sharma Family','Vyas Family','College Gang'][i%3],push_sent:i%3!==0})}return rs.slice(0,a.p_limit||100)}
-  if(fn==='admin_tables')return [['profiles',128,262144,1],['circles',41,65536,1],['circle_members',156,81920,1],['devices',140,98304,1],['alerts',5210,2621440,1],['places',97,49152,1],['app_releases',1,16384,1],['locations',812340,96468992,0],['latest_location',120,65536,0],['period_cycles',14,32768,0],['usage_daily',830,163840,0],['reminders',210,57344,0],['todos',320,90112,0],['expenses',410,106496,0]].map(function(x){return {name:x[0],rows:x[1],estimated:x[1]>200000,size_bytes:x[2],browsable:!!x[3]}});
-  if(fn==='admin_table_rows'){var rr=[];for(var i=0;i<12;i++)rr.push(a.p_table==='profiles'?{id:'7f3a9c1e-'+(1000+i)+'-4b2a',full_name:N[i],phone:'+91 98'+(10000000+i*91234),created_at:new Date(now-i*D).toISOString(),sharing:i%3>0}:{id:i,name:N[i],created_at:new Date(now-i*D).toISOString(),meta:{a:1,b:[1,2]}});return {total:12,rows:rr}}
-  return null;
-}
 
 /* ---------- boot ---------- */
 if(DEMO){S.sess={email:'demo'};start()}else{loadSess();if(S.sess)start().catch(function(){$('login').classList.remove('hide');$('app').classList.add('hide')})}
