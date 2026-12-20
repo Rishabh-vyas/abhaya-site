@@ -454,6 +454,76 @@ main,footer{position:relative;z-index:1}
 .notes{max-width:100%}
 @media(max-width:560px){.notes{max-width:none}}
 @media(max-width:560px){.hero .tagline{justify-content:center}}
+/* ===== v5: mobile roads ===== */
+@keyframes nodepulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 55%,transparent),0 0 40px color-mix(in srgb,var(--c) 55%,transparent)}70%,100%{box-shadow:0 0 0 14px transparent,0 0 40px color-mix(in srgb,var(--c) 55%,transparent)}}
+@keyframes nodepulse2{0%{box-shadow:0 0 0 6px var(--bg),0 0 0 6px color-mix(in srgb,var(--v) 60%,transparent),0 0 30px var(--v)}70%,100%{box-shadow:0 0 0 6px var(--bg),0 0 0 18px transparent,0 0 30px var(--v)}}
+@media(max-width:900px){
+  .tspine{left:15px;width:14px;top:44px;bottom:44px;margin:0;background:#1d1727}
+  .tspine i{left:3px;right:3px;box-shadow:0 0 16px var(--v)}
+  .tspine b{width:20px;height:20px;margin:-6px 0 0 -10px}
+  .tnode{left:0;top:26px;width:44px;height:44px;font-size:19px;border-width:2px}
+  .tnode.on{animation:nodepulse 2.6s ease-out infinite}
+}
+@media(max-width:760px){
+  .road{gap:20px;margin-top:36px}
+  .road svg.path{display:none}
+  .road:before{content:"";position:absolute;left:22px;top:30px;bottom:30px;width:14px;border-radius:10px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.24) 0 8px,transparent 8px 17px) center/2px 100% no-repeat,#1d1727;border:1px solid var(--line)}
+  .road:after{content:"";position:absolute;left:26px;top:34px;width:6px;height:calc((100% - 68px)*var(--rp,0));border-radius:6px;background:linear-gradient(var(--v),var(--gold));box-shadow:0 0 16px var(--v)}
+  .stop{padding-left:74px}
+  .stop .num{left:29px;top:24px;width:48px;height:48px;font-size:21px;transform:translate(-50%,0);background:var(--card);color:var(--dim);border:2px solid var(--line);box-shadow:0 0 0 6px var(--bg);transition:background .5s,color .5s,box-shadow .5s}
+  .stop .num.on{background:linear-gradient(135deg,var(--v),var(--v2));color:#1a0f22;border-color:transparent;animation:nodepulse2 2.6s ease-out infinite}
+  .stop .card{padding:22px 20px}
+  .stop .card:after{content:"";position:absolute;left:-14px;top:42px;width:14px;height:2px;background:linear-gradient(90deg,var(--v),transparent)}
+  .stop .card{position:relative}
+}
+/* ===== v6: iPhone-style frame with dynamic island, app sits below it ===== */
+.phone:has(.appf):before{display:block;content:"";top:8px;left:50%;width:calc(130px*var(--s));height:calc(30px*var(--s) + 3px);margin-left:calc(-65px*var(--s));border-radius:99px;background:#000;z-index:25;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.phone:has(.appf){background:#0d0a12}
+.phone .appf{top:calc(26px*var(--s));height:801px}
+.sbar{position:absolute;left:0;right:0;top:9px;height:calc(30px*var(--s) + 3px);display:flex;align-items:center;justify-content:space-between;padding:0 calc(24px*var(--s) + 6px);z-index:26;font:700 calc(13px*var(--s) + 1px)/1 var(--body);color:#fff;pointer-events:none}
+.sbar svg{height:calc(10px*var(--s) + 3px);width:auto;fill:#fff;display:block}
+.sbar span{display:flex;gap:5px;align-items:center}
+
+/* ===== v7: minimal landing hero + amazing download ===== */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px;padding-bottom:50px}
+.hero .grid{width:min(1180px,92vw);margin-inline:auto;align-items:center}
+.hero .hi{font-size:clamp(130px,17vw,260px);line-height:1.1;margin:0}
+.hero .sloka{font-size:clamp(28px,3vw,42px);margin:10px 0 0}
+.hero .sloka i{flex-basis:70px}
+.hero .ctas{margin-top:44px}
+.stage{min-height:0}
+.intro{text-align:center;padding:clamp(60px,8vw,110px) 0 10px}
+.intro h2{font-size:clamp(40px,6vw,76px)}
+.intro .tagline{justify-content:center;font-size:19px}
+.intro .lead{margin-inline:auto}
+.intro .pills{justify-content:center}
+.intro .notes{margin:40px auto 0;max-width:980px;grid-template-columns:repeat(3,1fr);text-align:left}
+@media(max-width:800px){.intro .notes{grid-template-columns:1fr}}
+@media(max-width:560px){.intro .notes{display:grid;overflow:visible;margin:28px 0 0;padding:0}.intro .ncard{flex:none}}
+
+/* download */
+.getsec .cta{padding:clamp(56px,8vw,110px) 24px;overflow:hidden}
+.rings{position:relative;width:150px;height:150px;margin:0 auto 18px;display:grid;place-items:center}
+.rings i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--v);opacity:0;animation:ringout 3.6s ease-out infinite}
+.rings i:nth-child(2){animation-delay:1.2s}.rings i:nth-child(3){animation-delay:2.4s}
+@keyframes ringout{0%{transform:scale(.55);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+.getsec .cta svg.umb{position:relative;margin:0;width:112px;height:112px;animation:none}
+.getsec h2{font-size:clamp(42px,7vw,92px);margin-bottom:34px}
+.btn.xl{position:relative;overflow:hidden;font-size:clamp(20px,2.4vw,28px);padding:26px 54px;border-radius:26px;gap:14px;box-shadow:0 20px 70px color-mix(in srgb,var(--v) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.5);animation:btnglow 3s ease-in-out infinite}
+.btn.xl svg{font-size:1.2em}
+.btn.xl:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{0%,35%{left:-60%}100%{left:130%}}
+@keyframes btnglow{50%{box-shadow:0 20px 100px color-mix(in srgb,var(--v) 85%,transparent),inset 0 1px 0 rgba(255,255,255,.5)}}
+.gp{display:inline-block;margin-top:22px;padding:10px 20px;border-radius:99px;border:1px solid rgba(255,255,255,.16);color:var(--dim);font-size:14.5px;background:rgba(255,255,255,.05)}
+.getsec .note{margin-top:20px;font-size:13px}
+@media(max-width:560px){
+  .hero{min-height:auto;padding-top:96px}
+  .hero .hi{font-size:clamp(120px,40vw,160px)}
+  .hero .sloka{font-size:26px}
+  .hero .sloka i{flex-basis:28px}
+  .hero .ctas{margin-top:26px}
+  .btn.xl{width:100%;justify-content:center;padding:22px 18px;font-size:20px}
+}
 
 </style>
 </head>
@@ -536,23 +606,12 @@ main,footer{position:relative;z-index:1}
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap grid">
     <div>
-      <div class="eyebrow rv">Family safety · live location · daily life</div>
       <div class="hi rv d1" lang="hi">अभय</div>
       <div class="sloka rv d2" lang="sa"><i></i>मामेकं शरणं व्रज<i></i></div>
-      <h1 class="rv d2">Fearless, <span class="grad">together.</span></h1>
-      <div class="tagline rv d3">An umbrella over the people you love</div>
-      <p class="lead rv d2">Abhaya keeps your family one tap away. See everyone live on a map, get alerted when they reach home, raise an SOS in a second — and plan the whole day together, from the same private circle.</p>
       <div class="ctas rv d3">
         <a class="btn p lg" href="#get"><svg class="i"><use href="#i-down"/></svg>Download for Android</a>
         <a class="btn g" href="#features">Explore features</a>
       </div>
-      <div class="pills rv d3">
-        <span class="pill"><svg class="i"><use href="#i-pin"/></svg>Live map</span>
-        <span class="pill"><svg class="i"><use href="#i-sos"/></svg>1-tap SOS</span>
-        <span class="pill"><svg class="i"><use href="#i-shield"/></svg>Private circle</span>
-        <span class="pill"><svg class="i"><use href="#i-bolt"/></svg>Works in background</span>
-      </div>
-      <div class="notes rv d3"><div class="ncard"><span class="ic" style="background:rgba(111,227,181,.16);color:var(--mint)">🏠</span><div><b>Mom reached Home</b>Just now · battery 82%</div></div><div class="ncard"><span class="ic" style="background:rgba(255,107,107,.16);color:var(--coral)"><svg class="i"><use href="#i-sos"/></svg></span><div><b>SOS · one tap</b>Everyone is alerted</div></div><div class="ncard"><span class="ic" style="background:rgba(246,199,92,.16);color:var(--gold)"><svg class="i"><use href="#i-walk"/></svg></span><div><b>Safe Walk on</b>Arrive by 7:30 pm</div></div></div>
     </div>
 
     <div class="stage" id="stage">
@@ -564,6 +623,20 @@ main,footer{position:relative;z-index:1}
     </div>
   </div>
 </section>
+
+<section class="intro" id="intro"><div class="wrap">
+  <div class="eyebrow rv" style="justify-content:center">Family safety · live location · daily life</div>
+  <h2 class="rv d1">Fearless, <span class="grad">together.</span></h2>
+  <div class="tagline rv d2">An umbrella over the people you love</div>
+  <p class="lead rv d2">Abhaya keeps your family one tap away. See everyone live on a map, get alerted when they reach home, raise an SOS in a second — and plan the whole day together, from the same private circle.</p>
+  <div class="pills rv d3">
+        <span class="pill"><svg class="i"><use href="#i-pin"/></svg>Live map</span>
+        <span class="pill"><svg class="i"><use href="#i-sos"/></svg>1-tap SOS</span>
+        <span class="pill"><svg class="i"><use href="#i-shield"/></svg>Private circle</span>
+        <span class="pill"><svg class="i"><use href="#i-bolt"/></svg>Works in background</span>
+      </div>
+  <div class="notes rv d3"><div class="ncard"><span class="ic" style="background:rgba(111,227,181,.16);color:var(--mint)">🏠</span><div><b>Mom reached Home</b>Just now · battery 82%</div></div><div class="ncard"><span class="ic" style="background:rgba(255,107,107,.16);color:var(--coral)"><svg class="i"><use href="#i-sos"/></svg></span><div><b>SOS · one tap</b>Everyone is alerted</div></div><div class="ncard"><span class="ic" style="background:rgba(246,199,92,.16);color:var(--gold)"><svg class="i"><use href="#i-walk"/></svg></span><div><b>Safe Walk on</b>Arrive by 7:30 pm</div></div></div>
+</div></section>
 
 <!-- marquee -->
 <div class="strip" aria-hidden="true">
@@ -740,17 +813,14 @@ main,footer{position:relative;z-index:1}
 </section>
 
 <!-- ============ GET ============ -->
-<section id="get" style="padding-top:20px">
+<section id="get" class="getsec" style="padding-top:20px">
   <div class="wrap">
     <div class="cta rv">
-      <svg class="umb"><use href="#logo"/></svg>
+      <div class="rings"><i></i><i></i><i></i><svg class="umb"><use href="#logo"/></svg></div>
       <h2>Be there, <span class="grad">always.</span></h2>
-      <p class="lead">Bring your family into one circle today. Setup takes about two minutes.</p>
-      <div class="ctas">
-        <a class="btn p lg" id="apk" href="#get"><svg class="i"><use href="#i-down"/></svg><span id="apkt">Download for Android</span></a>
-        <span class="btn g dis">Google Play · coming soon</span>
-      </div>
-      <p class="note" id="apkn">Android app · direct download. Allow “install unknown apps” if your phone asks.</p>
+      <a class="btn p xl" id="apk" href="#get"><svg class="i"><use href="#i-down"/></svg><span id="apkt">Download for Android</span></a>
+      <div><span class="gp">Google Play · coming soon</span></div>
+      <p class="note" id="apkn">Direct download · allow “install unknown apps” if your phone asks.</p>
     </div>
   </div>
 </section>
@@ -802,6 +872,9 @@ main,footer{position:relative;z-index:1}
 <script>
 (function(){
   var TH={violet:['#c993dc','#b36fd0','#3b2147'],rose:['#ff9fbf','#ec7aa3','#4a2236'],ocean:['#7cc4f5','#4fa8e6','#1e3a52'],mint:['#7fdcb0','#4fc48f','#1f4030'],sunset:['#ffc069','#f59e3a','#4a3317'],night:['#9db4ff','#7b95f0','#242e5c']};
+  // iPhone-style status bar
+  document.querySelectorAll('.phone').forEach(function(p){if(!p.querySelector('.appf'))return;var s=document.createElement('div');s.className='sbar';
+    s.innerHTML='<b>9:41</b><span><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="5" y="5" width="3" height="6" rx=".8"/><rect x="10" y="2.5" width="3" height="8.5" rx=".8"/><rect x="15" y="0" width="3" height="11" rx=".8"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2"/><rect x="25" y="4" width="1.8" height="4" rx=".9" fill-opacity=".5"/></svg></span>';p.appendChild(s)});
   var root=document.documentElement.style, mode='mix', accent='violet';
   var frames=[].slice.call(document.querySelectorAll('iframe.appf'));
   var dts=[].slice.call(document.querySelectorAll('.dt'));
@@ -847,7 +920,10 @@ main,footer{position:relative;z-index:1}
   }
   // misc: progress bar, count-up, tile spotlight, tap-to-try
   var prog=document.getElementById('prog');
-  function onScroll(){var d=document.documentElement;prog.style.width=(scrollY/(d.scrollHeight-innerHeight)*100)+'%';tourTick()}
+  var hroad=document.getElementById('road'),hnums=[].slice.call(document.querySelectorAll('.stop .num'));
+  function roadTick(){if(!hroad)return;var r=hroad.getBoundingClientRect(),y=innerHeight*.62,p=Math.min(1,Math.max(0,(y-r.top)/r.height));
+    hroad.style.setProperty('--rp',p.toFixed(3));hnums.forEach(function(n){var b=n.getBoundingClientRect();n.classList.toggle('on',b.top+b.height/2<y)})}
+  function onScroll(){roadTick();var d=document.documentElement;prog.style.width=(scrollY/(d.scrollHeight-innerHeight)*100)+'%';tourTick()}
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
   var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,n=+el.dataset.n,t0=performance.now();
     (function step(t){var k=Math.min(1,(t-t0)/1300);k=1-Math.pow(1-k,3);el.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(step)})(t0)})},{threshold:.6});
