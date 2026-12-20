@@ -525,41 +525,7 @@ main,footer{position:relative;z-index:1}
   .btn.xl{width:100%;justify-content:center;padding:22px 18px;font-size:20px}
 }
 
-/* ===== v8: screenshots + live hero animation ===== */
-img.appf{display:block;object-fit:cover;background:#1c1b22;user-select:none;-webkit-user-drag:none;pointer-events:none}
-.tap{display:none!important}
-#heroPhone{position:relative;z-index:3}
-.stage>.fx{position:absolute;inset:0;pointer-events:none;z-index:1;display:grid;place-items:center}
-.radar{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;border:2px solid var(--v);opacity:0;animation:radar 5.4s cubic-bezier(.2,.6,.3,1) infinite}
-.radar.r2{animation-delay:1.8s}.radar.r3{animation-delay:3.6s}
-@keyframes radar{0%{transform:scale(.55);opacity:.55}100%{transform:scale(1.9);opacity:0}}
-.orb{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 46s linear infinite}
-.oc{position:absolute;left:0;top:0;transform:rotate(var(--a)) translateX(var(--r,285px))}
-.ocu{animation:cs 46s linear infinite;display:block}
-@keyframes cs{from{transform:rotate(calc(var(--a)*-1))}to{transform:rotate(calc(var(--a)*-1 - 360deg))}}
-.chip{display:flex;align-items:center;gap:8px;white-space:nowrap;transform:translate(-50%,-50%);padding:9px 14px;border-radius:99px;font:600 13px/1 Inter,system-ui,sans-serif;color:#fff;background:color-mix(in srgb,var(--vd) 55%,rgba(20,16,28,.55));border:1px solid color-mix(in srgb,var(--v) 40%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 24px color-mix(in srgb,var(--v) 20%,transparent)}
-.chip em{font-style:normal;font-size:16px}
-.dot{position:absolute;bottom:-10px;width:var(--z,6px);height:var(--z,6px);border-radius:50%;background:var(--v);opacity:0;box-shadow:0 0 12px var(--v);animation:rise var(--d,12s) linear var(--w,0s) infinite}
-@keyframes rise{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}85%{opacity:.6}100%{transform:translate(var(--x,30px),-860px);opacity:0}}
-/* live pulses over the screenshot (positions follow the screenshot) */
-.pz{position:absolute;z-index:6;pointer-events:none;width:calc(86px*var(--s));height:calc(86px*var(--s));margin:calc(-43px*var(--s)) 0 0 calc(-43px*var(--s));border-radius:50%;border:2px solid var(--pc,var(--v));opacity:0;animation:pz 2.6s ease-out infinite}
-.pz.b{animation-delay:1.3s}
-.pz.sos{--pc:#ff4d6d}
-@keyframes pz{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.5);opacity:0}}
-.mv{position:absolute;z-index:6;pointer-events:none;width:calc(10px*var(--s));height:calc(10px*var(--s));margin:calc(-5px*var(--s)) 0 0 calc(-5px*var(--s));border-radius:50%;background:#fff;box-shadow:0 0 0 calc(4px*var(--s)) color-mix(in srgb,var(--v) 55%,transparent),0 0 14px var(--v);animation:mv 9s ease-in-out infinite alternate}
-@keyframes mv{0%{left:calc(390px*var(--s)*.08 + 9px);top:calc((26px + 801px*.80)*var(--s) + 9px)}35%{left:calc(390px*var(--s)*.28 + 9px);top:calc((26px + 801px*.70)*var(--s) + 9px)}70%{left:calc(390px*var(--s)*.40 + 9px);top:calc((26px + 801px*.64)*var(--s) + 9px)}100%{left:calc(390px*var(--s)*.46 + 9px);top:calc((26px + 801px*.55)*var(--s) + 9px)}}
-.hbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse at 70% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 70% 45%,#000 20%,transparent 75%)}
-.hbg .gl{stroke:color-mix(in srgb,var(--v) 22%,transparent);stroke-width:1;fill:none}
-.hbg .rt{stroke:var(--v);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:6 14;animation:dash 14s linear infinite}
-.hbg .rt2{stroke:var(--v);stroke-width:2;fill:none;opacity:.5;stroke-dasharray:3 12;animation:dash 22s linear infinite reverse}
-@keyframes dash{to{stroke-dashoffset:-400}}
-.hbg .pn{fill:var(--v)}.hbg .pr{fill:none;stroke:var(--v);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pn 3s ease-out infinite}
-@keyframes pn{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
-.hbg text{fill:#fff;font:600 13px Inter,system-ui,sans-serif;opacity:.7}
-.hero .grid{position:relative;z-index:2}
-@media(max-width:700px){.orb{display:none}.radar{width:300px;height:300px;margin:-150px 0 0 -150px}.hbg{opacity:.35}}
-@media(prefers-reduced-motion:reduce){.radar,.orb,.ocu,.dot,.pz,.mv,.hbg .rt,.hbg .rt2,.hbg .pr{animation:none}}
-
+.appf.mapbg{display:block}img.appf{display:block;object-fit:cover;pointer-events:none;-webkit-user-drag:none}.tap{display:none!important}img.appf[data-r=map],img.appf[data-r=places],img.appf[data-r=history]{background:transparent}
 </style>
 </head>
 <body>
@@ -638,7 +604,7 @@ img.appf{display:block;object-fit:cover;background:#1c1b22;user-select:none;-web
 <main id="top">
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <svg class="hbg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="gl"><path d="M0 0V900"/><path d="M90 0V900"/><path d="M180 0V900"/><path d="M270 0V900"/><path d="M360 0V900"/><path d="M450 0V900"/><path d="M540 0V900"/><path d="M630 0V900"/><path d="M720 0V900"/><path d="M810 0V900"/><path d="M900 0V900"/><path d="M990 0V900"/><path d="M1080 0V900"/><path d="M1170 0V900"/><path d="M1260 0V900"/><path d="M1350 0V900"/><path d="M0 0H1440"/><path d="M0 90H1440"/><path d="M0 180H1440"/><path d="M0 270H1440"/><path d="M0 360H1440"/><path d="M0 450H1440"/><path d="M0 540H1440"/><path d="M0 630H1440"/><path d="M0 720H1440"/><path d="M0 810H1440"/></g><path class="rt" d="M860 780C960 700 980 560 1090 520S1250 540 1290 420 1180 250 1060 230 900 250 820 180"/><path class="rt2" d="M700 640C800 600 860 700 980 660S1180 700 1360 600"/><g><circle class="pn" cx="1090" cy="520" r="7"/><circle class="pr" cx="1090" cy="520" r="9"/><text x="1104" y="504">Home</text><circle class="pn" cx="1060" cy="230" r="7"/><circle class="pr" cx="1060" cy="230" r="9" style="animation-delay:1s"/><text x="1074" y="214">School</text><circle class="pn" cx="860" cy="780" r="7"/><circle class="pr" cx="860" cy="780" r="9" style="animation-delay:2s"/><text x="874" y="764">Office</text></g><circle r="6" fill="#fff"><animateMotion dur="14s" repeatCount="indefinite" path="M860 780C960 700 980 560 1090 520S1250 540 1290 420 1180 250 1060 230 900 250 820 180"/></circle></svg><div class="blob b1"></div><div class="blob b2"></div>
+  <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap grid">
     <div>
       <div class="hi rv d1" lang="hi">अभय</div>
@@ -650,8 +616,8 @@ img.appf{display:block;object-fit:cover;background:#1c1b22;user-select:none;-web
     </div>
 
     <div class="stage" id="stage">
-      <div class="halo"></div><div class="halo h2"></div><div class="fx" aria-hidden="true"><span class="radar"></span><span class="radar r2"></span><span class="radar r3"></span><div class="orb"><div class="oc" style="--a:0deg;--r:300px"><span class="ocu" style="--a:0deg"><span class="chip"><em>📍</em>Live map</span></span></div><div class="oc" style="--a:36deg;--r:340px"><span class="ocu" style="--a:36deg"><span class="chip"><em>🆘</em>1-tap SOS</span></span></div><div class="oc" style="--a:72deg;--r:300px"><span class="ocu" style="--a:72deg"><span class="chip"><em>🏠</em>Arrival alerts</span></span></div><div class="oc" style="--a:108deg;--r:340px"><span class="ocu" style="--a:108deg"><span class="chip"><em>💧</em>Neer</span></span></div><div class="oc" style="--a:144deg;--r:300px"><span class="ocu" style="--a:144deg"><span class="chip"><em>🔋</em>Battery</span></span></div><div class="oc" style="--a:180deg;--r:340px"><span class="ocu" style="--a:180deg"><span class="chip"><em>🛡️</em>Geofence</span></span></div><div class="oc" style="--a:216deg;--r:300px"><span class="ocu" style="--a:216deg"><span class="chip"><em>🚶</em>Safe Walk</span></span></div><div class="oc" style="--a:252deg;--r:340px"><span class="ocu" style="--a:252deg"><span class="chip"><em>💸</em>Kharcha</span></span></div><div class="oc" style="--a:288deg;--r:300px"><span class="ocu" style="--a:288deg"><span class="chip"><em>📅</em>Calendar</span></span></div><div class="oc" style="--a:324deg;--r:340px"><span class="ocu" style="--a:324deg"><span class="chip"><em>✅</em>To-do</span></span></div></div><i class="dot" style="left:32%;--d:17s;--w:-2s;--x:-13px;--z:8px"></i><i class="dot" style="left:82%;--d:10s;--w:-9s;--x:-59px;--z:8px"></i><i class="dot" style="left:35%;--d:17s;--w:-3s;--x:-36px;--z:8px"></i><i class="dot" style="left:71%;--d:17s;--w:-7s;--x:-10px;--z:5px"></i><i class="dot" style="left:31%;--d:11s;--w:-13s;--x:58px;--z:8px"></i><i class="dot" style="left:96%;--d:9s;--w:-10s;--x:39px;--z:4px"></i><i class="dot" style="left:22%;--d:9s;--w:-4s;--x:39px;--z:4px"></i><i class="dot" style="left:36%;--d:16s;--w:-9s;--x:32px;--z:8px"></i><i class="dot" style="left:93%;--d:15s;--w:-6s;--x:33px;--z:8px"></i><i class="dot" style="left:19%;--d:14s;--w:-1s;--x:-56px;--z:5px"></i><i class="dot" style="left:65%;--d:12s;--w:-4s;--x:26px;--z:8px"></i><i class="dot" style="left:82%;--d:13s;--w:-6s;--x:4px;--z:8px"></i><i class="dot" style="left:75%;--d:14s;--w:-8s;--x:14px;--z:8px"></i><i class="dot" style="left:76%;--d:12s;--w:-14s;--x:-17px;--z:4px"></i><i class="dot" style="left:37%;--d:11s;--w:-11s;--x:50px;--z:6px"></i><i class="dot" style="left:71%;--d:10s;--w:-11s;--x:23px;--z:5px"></i><i class="dot" style="left:83%;--d:13s;--w:-4s;--x:-45px;--z:4px"></i><i class="dot" style="left:63%;--d:16s;--w:-1s;--x:-16px;--z:4px"></i></div>
-      <div class="phone" id="heroPhone"><img class="appf" data-th="violet" data-r="map" alt="Abhaya app preview" width="390" height="801" decoding="async" fetchpriority="high" src="shot-map-violet.webp"><i class="pz" style="left:calc(390px*var(--s)*.50 + 9px);top:calc((26px + 801px*.52)*var(--s) + 9px)"></i><i class="pz b" style="left:calc(390px*var(--s)*.50 + 9px);top:calc((26px + 801px*.52)*var(--s) + 9px)"></i><i class="pz" style="left:calc(390px*var(--s)*.366 + 9px);top:calc((26px + 801px*.275)*var(--s) + 9px)"></i><i class="pz b" style="left:calc(390px*var(--s)*.17 + 9px);top:calc((26px + 801px*.38)*var(--s) + 9px)"></i><i class="pz sos" style="left:calc(390px*var(--s)*.097 + 9px);top:calc((26px + 801px*.88)*var(--s) + 9px)"></i><i class="pz sos b" style="left:calc(390px*var(--s)*.097 + 9px);top:calc((26px + 801px*.88)*var(--s) + 9px)"></i><i class="mv"></i></div>
+      <div class="halo"></div><div class="halo h2"></div>
+      <div class="phone" id="heroPhone"><img class="appf" data-th="violet" data-r="map" alt="Abhaya app preview" width="390" height="801" decoding="async" fetchpriority="high" src="shot-map-violet.webp"></div>
       
       
       
@@ -867,7 +833,7 @@ img.appf{display:block;object-fit:cover;background:#1c1b22;user-select:none;-web
     <nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="#get">Download</a></nav>
     <div>© <span id="yr">2026</span> Abhaya · Made in India 🇮🇳</div>
   </div>
-</footer>
+<p style="text-align:center;opacity:.45;font-size:11px;margin:10px 0 18px">Map data © OpenStreetMap contributors · © MapTiler</p></footer>
 
 <script>
 (function(){
@@ -977,5 +943,25 @@ img.appf{display:block;object-fit:cover;background:#1c1b22;user-select:none;-web
 })();
 </script>
 
-</body>
+<script>
+(function(){
+var K='j2IUiyRwKJvdMUtPzlZ0',V={map:[75.8731,22.7149,13.3397],places:[75.86025,22.710638,13.5088],history:[75.861022,22.710407,13.2207]},W=390,H=801,N=14;
+function wx(l,Z){return (l+180)/360*512*Math.pow(2,Z)}
+function wy(f,Z){var r=f*Math.PI/180;return (0.5-Math.log(Math.tan(Math.PI/4+r/2))/(2*Math.PI))*512*Math.pow(2,Z)}
+function build(img){
+  var v=V[img.dataset.r]; if(!v||img.dataset.mb)return; img.dataset.mb=1;
+  var Z=v[2],xc=wx(v[0],Z),yc=wy(v[1],Z),T=512*Math.pow(2,Z-N);
+  var d=document.createElement('div'); d.className='appf mapbg'; d.setAttribute('aria-hidden','true');
+  d.style.cssText='overflow:hidden;background:#1c1b22;pointer-events:none';
+  var x0=Math.floor((xc-W/2)/T),x1=Math.floor((xc+W/2)/T),y0=Math.floor((yc-H/2)/T),y1=Math.floor((yc+H/2)/T);
+  for(var x=x0;x<=x1;x++)for(var y=y0;y<=y1;y++){
+    var t=new Image(); t.alt=''; t.decoding='async'; t.src='https://api.maptiler.com/maps/streets-v4-dark/256/'+N+'/'+x+'/'+y+'@2x.png?key='+K;
+    t.style.cssText='position:absolute;max-width:none;left:'+(x*T-xc+W/2).toFixed(2)+'px;top:'+(y*T-yc+H/2).toFixed(2)+'px;width:'+(T+.6).toFixed(2)+'px;height:'+(T+.6).toFixed(2)+'px';
+    d.appendChild(t)}
+  img.parentNode.insertBefore(d,img);
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);build(e.target)}})},{rootMargin:'600px'});
+document.querySelectorAll('img.appf').forEach(function(i){if(V[i.dataset.r])io.observe(i)});
+})();
+</script></body>
 </html>
