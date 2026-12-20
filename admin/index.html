@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Abhaya Admin</title>
+<style>
+:root{--bg:#120e1a;--panel:#1b1626;--panel2:#221b30;--line:rgba(255,255,255,.09);--tx:#f3eefa;--dim:#a79db9;--v:#c993dc;--v2:#b36fd0;--ok:#6fe3b5;--warn:#f6c75c;--bad:#ff6b6b;--sky:#7cc4f5}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--v)}
+.hide{display:none!important}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.lg{width:min(420px,100%);padding:30px}
+.lg h1{margin:0 0 4px;font-size:26px}.lg p{margin:0 0 18px;color:var(--dim)}
+.tabs{display:flex;gap:6px;background:var(--panel2);padding:4px;border-radius:12px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:9px;cursor:pointer;color:var(--dim);font-weight:600}
+.tabs button.on{background:var(--v);color:#1a0f22}
+label{display:block;font-size:13px;color:var(--dim);margin:12px 0 5px}
+input,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 13px;outline:none}
+input:focus,select:focus{border-color:var(--v)}
+.btn{background:linear-gradient(135deg,var(--v),var(--v2));color:#1a0f22;border:0;border-radius:11px;padding:11px 18px;font-weight:700;cursor:pointer}
+.btn.g{background:var(--panel2);color:var(--tx);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.lg .btn{width:100%;margin-top:18px}
+.msg{margin-top:12px;font-size:13.5px;min-height:18px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+/* app */
+#app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{font-size:20px;font-weight:800;padding:4px 10px 16px;color:var(--warn)}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+aside button.nav{display:flex;align-items:center;gap:10px;text-align:left;border:0;background:none;padding:11px 12px;border-radius:11px;color:var(--dim);cursor:pointer;font-weight:600}
+aside button.nav:hover{background:var(--panel2);color:var(--tx)}
+aside button.nav.on{background:color-mix(in srgb,var(--v) 18%,transparent);color:var(--v)}
+.sp{flex:1}
+main{padding:22px clamp(14px,3vw,34px);min-width:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.top h2{margin:0;font-size:24px;flex:1}
+.pill{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--dim)}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font-size:28px;letter-spacing:-.02em}
+.kpi span{color:var(--dim);font-size:13px}
+.kpi small{display:block;margin-top:4px;font-size:12px;color:var(--dim)}
+.kpi.warn b{color:var(--warn)}.kpi.bad b{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card h3{margin:0 0 12px;font-size:15px;color:var(--dim);font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px}
+.bars i{flex:1;background:linear-gradient(180deg,var(--v),var(--v2));border-radius:3px 3px 0 0;min-height:2px;opacity:.9}
+.bars i:hover{opacity:1;outline:1px solid #fff4}
+.axis{display:flex;justify-content:space-between;color:var(--dim);font-size:11px;margin-top:6px}
+.hb{display:grid;grid-template-columns:90px 1fr 40px;gap:8px;align-items:center;margin:7px 0;font-size:13.5px}
+.hb em{font-style:normal;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb div{height:9px;background:var(--panel2);border-radius:9px;overflow:hidden}
+.hb div i{display:block;height:100%;background:var(--v);border-radius:9px}
+.hb b{text-align:right}
+.tools{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.tools input,.tools select{width:auto;min-width:200px;flex:1;max-width:380px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;max-width:340px;overflow:hidden;text-overflow:ellipsis}
+th{position:sticky;top:0;background:var(--panel2);color:var(--dim);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(255,255,255,.03)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;background:var(--panel2);border:1px solid var(--line)}
+.badge.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.badge.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.badge.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.pager{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--dim);font-size:13px}
+.note{background:color-mix(in srgb,var(--sky) 10%,transparent);border:1px solid color-mix(in srgb,var(--sky) 30%,transparent);border-radius:14px;padding:12px 14px;color:#cfe6f8;font-size:13.5px;margin-bottom:16px}
+.empty{padding:30px;text-align:center;color:var(--dim)}
+.load{padding:30px;text-align:center;color:var(--dim)}
+td .j{cursor:pointer;color:var(--sky)}
+dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:16px;max-width:min(640px,92vw);padding:18px}
+dialog::backdrop{background:#000a}
+dialog pre{white-space:pre-wrap;word-break:break-word;font-size:12.5px;max-height:60vh;overflow:auto;margin:10px 0}
+@media(max-width:860px){
+ #app{grid-template-columns:1fr}
+ aside{position:static;height:auto;flex-direction:row;overflow:auto;padding:10px;border-right:0;border-bottom:1px solid var(--line)}
+ .brand{display:none}.sp{display:none}
+ aside button.nav{white-space:nowrap}
+ .grid2,.grid3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="card lg">
+    <h1>Abhaya Admin</h1>
+    <p>Owner access only. Sign in with the same account you use in the app.</p>
+    <div class="tabs"><button id="tPw" class="on">Password</button><button id="tCode">Email code</button></div>
+    <label for="em">Email</label><input id="em" type="email" autocomplete="username">
+    <div id="pwRow"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div>
+    <div id="codeRow" class="hide"><label for="cd">Code from email</label><input id="cd" inputmode="numeric" autocomplete="one-time-code" placeholder="Press “Send code” first"></div>
+    <button class="btn" id="go">Sign in</button>
+    <button class="btn g hide" id="send" style="margin-top:10px;width:100%">Send code</button>
+    <div class="msg" id="lmsg"></div>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <aside>
+    <div class="brand">Abhaya<small>Admin panel</small></div>
+    <button class="nav on" data-v="overview">📊 Overview</button>
+    <button class="nav" data-v="users">👥 Users</button>
+    <button class="nav" data-v="circles">🫂 Circles</button>
+    <button class="nav" data-v="alerts">🔔 Alerts</button>
+    <button class="nav" data-v="tables">🗄️ Database</button>
+    <button class="nav" data-v="privacy">🔒 Privacy</button>
+    <div class="sp"></div>
+    <button class="nav" id="out">↩ Sign out</button>
+  </aside>
+  <main>
+    <div class="top"><h2 id="title">Overview</h2><span class="pill" id="who"></span><span class="pill" id="upd"></span><button class="btn g" id="refresh">⟳ Refresh</button></div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<dialog id="dlg"><b id="dt"></b><pre id="dp"></pre><button class="btn g" onclick="dlg.close()">Close</button></dialog>
+
+<script>
+(function(){
+'use strict';
+var SUPA='https://otinjebvrzafsnyoioyy.supabase.co';
+var KEY='sb_publishable_kKRcJ4OHQ3X4u4iCBcPPBQ_0TRNNEXC';
+var DEMO=/[?&]demo=1/.test(location.search);
+var $=function(i){return document.getElementById(i)};
+var S={view:'overview',sess:null,cache:{}};
+var OLD_DAYS=0;
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmtN(n){return n==null?'–':Number(n).toLocaleString('en-IN')}
+function bytes(b){if(b==null)return '–';var u=['B','KB','MB','GB'],i=0;b=+b;while(b>=1024&&i<3){b/=1024;i++}return b.toFixed(i?1:0)+' '+u[i]}
+function ago(t){if(!t)return '–';var s=(Date.now()-new Date(t).getTime())/1000;if(s<0)s=0;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<86400*45)return Math.floor(s/86400)+' d ago';return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'})}
+function dt(t){return t?new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'–'}
+function msg(el,t,c){el.textContent=t||'';el.className='msg '+(c||'')}
+
+/* ---------- auth (plain GoTrue REST) ---------- */
+function loadSess(){try{S.sess=JSON.parse(sessionStorage.getItem('abh_admin')||'null')}catch(e){S.sess=null}}
+function saveSess(j){S.sess={access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+((j.expires_in||3600)-60)*1000,email:(j.user&&j.user.email)||''};try{sessionStorage.setItem('abh_admin',JSON.stringify(S.sess))}catch(e){}}
+function auth(path,body){return fetch(SUPA+'/auth/v1/'+path,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error_description||j.msg||j.message||('Error '+r.status));return j})})}
+function refresh(){if(!S.sess||!S.sess.refresh_token)return Promise.reject(new Error('Session expired'));return auth('token?grant_type=refresh_token',{refresh_token:S.sess.refresh_token}).then(saveSess)}
+function rpc(fn,args){
+  if(DEMO)return Promise.resolve(demo(fn,args||{}));
+  function call(){return fetch(SUPA+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+S.sess.access_token,'Content-Type':'application/json'},body:JSON.stringify(args||{})})}
+  var p=(S.sess&&Date.now()>S.sess.exp)?refresh().then(call):call();
+  return p.then(function(r){
+    if(r.status===401)return refresh().then(call).then(function(r2){return r2});
+    return r}).then(function(r){return r.json().then(function(j){if(!r.ok){var m=(j&&(j.message||j.hint))||('Error '+r.status);var e=new Error(m);e.code=j&&j.code;throw e}return j})});
+}
+
+/* ---------- login ---------- */
+var mode='pw';
+$('tPw').onclick=function(){mode='pw';$('tPw').className='on';$('tCode').className='';$('pwRow').classList.remove('hide');$('codeRow').classList.add('hide');$('send').classList.add('hide');$('go').textContent='Sign in'};
+$('tCode').onclick=function(){mode='code';$('tCode').className='on';$('tPw').className='';$('pwRow').classList.add('hide');$('codeRow').classList.remove('hide');$('send').classList.remove('hide');$('go').textContent='Verify & sign in'};
+$('send').onclick=function(){var e=$('em').value.trim();if(!e)return msg($('lmsg'),'Enter your email first.','bad');$('send').disabled=true;auth('otp',{email:e,create_user:false}).then(function(){msg($('lmsg'),'Code sent. Check your email.','ok')}).catch(function(x){msg($('lmsg'),x.message,'bad')}).then(function(){$('send').disabled=false})};
+$('go').onclick=function(){
+  var e=$('em').value.trim();if(!e)return msg($('lmsg'),'Enter your email.','bad');
+  $('go').disabled=true;msg($('lmsg'),'Signing in…');
+  var p=mode==='pw'?auth('token?grant_type=password',{email:e,password:$('pw').value}):auth('verify',{type:'email',email:e,token:$('cd').value.trim()});
+  p.then(function(j){saveSess(j);return start()}).catch(function(x){if(x.message!=='x')msg($('lmsg'),x.message,'bad')}).then(function(){$('go').disabled=false});
+};
+['em','pw','cd'].forEach(function(i){$(i).addEventListener('keydown',function(ev){if(ev.key==='Enter')$('go').click()})});
+$('out').onclick=function(){try{sessionStorage.removeItem('abh_admin')}catch(e){}S.sess=null;S.cache={};$('app').classList.add('hide');$('login').classList.remove('hide');msg($('lmsg'),'')};
+
+function start(){
+  return rpc('is_admin').then(function(ok){
+    if(!ok){try{sessionStorage.removeItem('abh_admin')}catch(e){}msg($('lmsg'),'This account is not an admin. Add it with the SQL step first.','bad');throw new Error('x')}
+    $('login').classList.add('hide');$('app').classList.remove('hide');
+    $('who').textContent=DEMO?'demo data':(S.sess&&S.sess.email)||'admin';
+    show('overview');
+  });
+}
+
+/* ---------- views ---------- */
+var TITLES={overview:'Overview',users:'Users',circles:'Circles',alerts:'Alerts',tables:'Database',privacy:'Privacy & access'};
+document.querySelectorAll('aside .nav[data-v]').forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
+$('refresh').onclick=function(){S.cache={};show(S.view)};
+function show(v){
+  S.view=v;$('title').textContent=TITLES[v];
+  document.querySelectorAll('aside .nav[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+  $('view').innerHTML='<div class="load">Loading…</div>';
+  var f={overview:vOverview,users:vUsers,circles:vCircles,alerts:vAlerts,tables:vTables,privacy:vPrivacy}[v];
+  Promise.resolve().then(f).then(function(){$('upd').textContent='updated '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}).catch(function(e){
+    $('view').innerHTML='<div class="card empty">'+(e.code==='42883'||/Could not find the function|not found/i.test(e.message)?'The admin SQL has not been run yet (039_admin.sql).':'Error: '+esc(e.message))+'</div>'});
+}
+function hbars(obj,max){var ks=Object.keys(obj).sort(function(a,b){return obj[b]-obj[a]});var m=max||Math.max.apply(null,ks.map(function(k){return obj[k]}).concat([1]));if(!ks.length)return '<div class="empty">No data</div>';return ks.map(function(k){return '<div class="hb"><em title="'+esc(k)+'">'+esc(k)+'</em><div><i style="width:'+(obj[k]/m*100)+'%"></i></div><b>'+fmtN(obj[k])+'</b></div>'}).join('')}
+
+function vOverview(){
+  return rpc('admin_overview').then(function(o){
+    var latest=o.latest_release&&o.latest_release.version_name;var old=0;Object.keys(o.versions||{}).forEach(function(k){if(latest&&k!==latest&&k!=='unknown')old+=o.versions[k]});
+    function k(l,v,s,c){return '<div class="kpi '+(c||'')+'"><span>'+l+'</span><b>'+v+'</b>'+(s?'<small>'+s+'</small>':'')+'</div>'}
+    var sb=o.signups_by_day||[];var mx=Math.max.apply(null,sb.map(function(d){return d.n}).concat([1]));
+    var html='<div class="kpis">'+
+      k('Total users',fmtN(o.users_total),'+'+fmtN(o.users_7d)+' this week · +'+fmtN(o.users_30d)+' this month')+
+      k('Active (24 h)',fmtN(o.active_24h),fmtN(o.active_7d)+' in 7 days')+
+      k('Circles',fmtN(o.circles_total),fmtN(o.members_total)+' memberships')+
+      k('Saved places',fmtN(o.places_total))+
+      k('Alerts (24 h)',fmtN(o.alerts_24h),fmtN(o.alerts_7d)+' in 7 days')+
+      k('SOS (30 days)',fmtN(o.sos_30d),'',o.sos_30d>0?'warn':'')+
+      k('GPS points (24 h)',fmtN(o.points_24h),'≈ '+fmtN(o.points_total_est)+' stored (30-day window)')+
+      k('Tracking stale',fmtN(o.stale_tracking),'sharing ON but no update for 24 h',o.stale_tracking>0?'warn':'')+
+      k('Sharing paused',fmtN(o.sharing_paused),'memberships')+
+      k('Database size',bytes(o.db_size_bytes),'free plan limit: 500 MB',o.db_size_bytes>400*1048576?'bad':'')+
+      '</div>';
+    html+='<div class="grid2"><div class="card"><h3>New users · last 30 days</h3><div class="bars">'+sb.map(function(d){return '<i title="'+d.day+': '+d.n+'" style="height:'+Math.max(2,d.n/mx*100)+'%"></i>'}).join('')+'</div><div class="axis"><span>'+(sb[0]?sb[0].day:'')+'</span><span>today</span></div></div>'+
+      '<div class="card"><h3>App versions in use'+(latest?' · latest published: <b style="color:var(--v)">'+esc(latest)+'</b>':'')+'</h3>'+hbars(o.versions||{})+(old?'<div style="margin-top:10px"><span class="badge warn">'+old+' user(s) not on the latest version</span></div>':'')+'</div></div>';
+    html+='<div class="grid3"><div class="card"><h3>Alerts by type · 30 days</h3>'+hbars(o.alerts_by_type_30d||{})+'</div><div class="card"><h3>Platforms</h3>'+hbars(o.platforms||{})+'</div><div class="card"><h3>Needs attention</h3>'+
+      '<div class="hb" style="grid-template-columns:1fr auto"><em>Tracking stale (24 h+)</em><b class="badge '+(o.stale_tracking?'warn':'ok')+'">'+fmtN(o.stale_tracking)+'</b></div>'+
+      '<div class="hb" style="grid-template-columns:1fr auto"><em>Users on older version</em><b class="badge '+(old?'warn':'ok')+'">'+fmtN(old)+'</b></div>'+
+      '<div class="hb" style="grid-template-columns:1fr auto"><em>SOS in last 30 days</em><b class="badge '+(o.sos_30d?'bad':'ok')+'">'+fmtN(o.sos_30d)+'</b></div>'+
+      '<div class="hb" style="grid-template-columns:1fr auto"><em>DB size vs 500 MB</em><b class="badge '+(o.db_size_bytes>400*1048576?'bad':'ok')+'">'+Math.round(o.db_size_bytes/5242880)+'%</b></div></div></div>';
+    $('view').innerHTML=html;
+  });
+}
+
+/* generic table */
+function tableHTML(cols,rows,opts){
+  opts=opts||{};if(!rows.length)return '<div class="card empty">Nothing here yet.</div>';
+  return '<div class="tw"><table><thead><tr>'+cols.map(function(c){return '<th data-k="'+esc(c.k)+'">'+esc(c.h||c.k)+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r,i){return '<tr>'+cols.map(function(c){var v=r[c.k];var out=c.f?c.f(v,r):esc(v);return '<td class="'+(c.num?'num':'')+'" '+(c.t?'title="'+esc(c.t(v,r))+'"':'')+'>'+out+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+function sortable(root,rows,render){root.querySelectorAll('th').forEach(function(th){th.onclick=function(){var k=th.dataset.k;var d=th._d=!th._d;rows.sort(function(a,b){var x=a[k],y=b[k];if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*(d?1:-1)});render()}})}
+function csv(cols,rows,name){var q=function(v){v=v==null?'':(typeof v==='object'?JSON.stringify(v):String(v));return '"'+v.replace(/"/g,'""')+'"'};var t=[cols.map(function(c){return q(c.h||c.k)}).join(',')].concat(rows.map(function(r){return cols.map(function(c){return q(r[c.k])}).join(',')})).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name+'.csv';a.click()}
+
+function vUsers(){
+  var q='',off=0,LIM=50,last=null;
+  function load(){return rpc('admin_users',{p_q:q||null,p_limit:LIM,p_offset:off}).then(function(r){last=r;draw()})}
+  function draw(){
+    var rows=last.rows;
+    var cols=[{k:'full_name',h:'Name',f:function(v,r){return esc(v||'—')}},{k:'email',h:'Email'},{k:'phone',h:'Phone',f:function(v){return esc(v||'')}},
+      {k:'created_at',h:'Joined',f:function(v){return esc(ago(v))},t:function(v){return dt(v)}},
+      {k:'last_seen',h:'Last seen',f:function(v){var s=v?(Date.now()-new Date(v))/36e5:1e9;return '<span class="badge '+(s<24?'ok':s<24*7?'warn':'bad')+'">'+esc(ago(v))+'</span>'},t:function(v){return dt(v)}},
+      {k:'app_version',h:'App',f:function(v){return esc(v||'—')}},{k:'platform',h:'OS',f:function(v){return esc(v||'—')}},
+      {k:'circles',h:'Circles',num:1},
+      {k:'sharing',h:'Sharing',f:function(v,r){return r.circles?(v?'<span class="badge ok">on</span>':'<span class="badge warn">paused</span>'):'—'}},
+      {k:'battery',h:'Battery',num:1,f:function(v){return v==null?'—':v+'%'}},
+      {k:'last_location_at',h:'Last location',f:function(v){return esc(ago(v))},t:function(v){return dt(v)}},
+      {k:'provider',h:'Login'},{k:'last_sign_in_at',h:'Last sign-in',f:function(v){return esc(ago(v))},t:function(v){return dt(v)}}];
+    $('view').innerHTML='<div class="tools"><input id="uq" placeholder="Search name, email or phone" value="'+esc(q)+'"><button class="btn g" id="ucsv">Export CSV</button><span class="pill">'+fmtN(last.total)+' users</span></div>'+tableHTML(cols,rows)+
+      '<div class="pager"><button class="btn g" id="pp" '+(off?'':'disabled')+'>‹ Prev</button><span>'+(off+1)+'–'+Math.min(off+LIM,last.total)+' of '+fmtN(last.total)+'</span><button class="btn g" id="pn" '+(off+LIM<last.total?'':'disabled')+'>Next ›</button></div>';
+    sortable($('view'),rows,draw);
+    var uq=$('uq');uq.onkeydown=function(e){if(e.key==='Enter'){q=uq.value.trim();off=0;load()}};
+    $('ucsv').onclick=function(){csv(cols,rows,'abhaya-users')};$('pp').onclick=function(){off=Math.max(0,off-LIM);load()};$('pn').onclick=function(){off+=LIM;load()};
+  }
+  return load();
+}
+function vCircles(){
+  return rpc('admin_circles',{p_limit:200}).then(function(r){
+    var rows=r.rows;
+    var cols=[{k:'name',h:'Circle'},{k:'owner',h:'Owner',f:function(v){return esc(v||'—')}},{k:'members',h:'Members',num:1},{k:'sharing',h:'Sharing',num:1},{k:'places',h:'Places',num:1},{k:'alerts_7d',h:'Alerts 7 d',num:1},{k:'created_at',h:'Created',f:function(v){return esc(ago(v))},t:function(v){return dt(v)}},{k:'member_names',h:'Members',f:function(v){return esc(v||'')},t:function(v){return v||''}}];
+    function draw(){$('view').innerHTML='<div class="tools"><button class="btn g" id="ccsv">Export CSV</button><span class="pill">'+fmtN(r.total)+' circles</span></div>'+tableHTML(cols,rows);sortable($('view'),rows,draw);$('ccsv').onclick=function(){csv(cols,rows,'abhaya-circles')}}
+    draw();
+  });
+}
+function vAlerts(){
+  var type='';
+  function load(){return rpc('admin_alerts',{p_type:type||null,p_limit:200}).then(function(rows){
+    var cols=[{k:'created_at',h:'When',f:function(v){return esc(ago(v))},t:function(v){return dt(v)}},{k:'type',h:'Type',f:function(v){var c=v==='sos'?'bad':(v==='low_battery'||v==='no_update')?'warn':'';return '<span class="badge '+c+'">'+esc(v)+'</span>'}},{k:'who',h:'Who',f:function(v){return esc(v||'—')}},{k:'circle',h:'Circle',f:function(v){return esc(v||'—')}},{k:'title',h:'Title'},{k:'push_sent',h:'Push',f:function(v){return v?'✓':'–'}}];
+    function draw(){
+    $('view').innerHTML='<div class="tools"><select id="at"><option value="">All types</option>'+['sos','sos_resolved','place_enter','place_exit','speed','low_battery','no_update','drive_start','walk_start','walk_late','walk_safe','admin_message','voice'].map(function(t){return '<option '+(t===type?'selected':'')+'>'+t+'</option>'}).join('')+'</select><button class="btn g" id="acsv">Export CSV</button><span class="pill">latest '+rows.length+'</span></div>'+tableHTML(cols,rows);
+    $('at').onchange=function(){type=this.value;load()};sortable($('view'),rows,draw);$('acsv').onclick=function(){csv(cols,rows,'abhaya-alerts')}}
+    draw();
+  })}
+  return load();
+}
+function vTables(){
+  return rpc('admin_tables').then(function(t){
+    var total=t.reduce(function(a,b){return a+(+b.size_bytes||0)},0);
+    var cols=[{k:'name',h:'Table'},{k:'rows',h:'Rows',num:1,f:function(v,r){return (r.estimated?'≈ ':'')+fmtN(v)}},{k:'size_bytes',h:'Size',num:1,f:function(v){return bytes(v)}},{k:'browsable',h:'Open',f:function(v,r){return v?'<button class="btn g" style="padding:4px 12px" data-t="'+esc(r.name)+'">View rows</button>':'<span class="badge">count only (private)</span>'}}];
+    function draw(){
+      $('view').innerHTML='<div class="note">Tables that hold personal data (GPS history, period data, app usage, notes, tokens) are deliberately <b>count-only</b>. Open the others to read their rows (coordinates, tokens and invite codes are hidden).</div><div class="tools"><span class="pill">'+t.length+' tables · '+bytes(total)+' total</span></div>'+tableHTML(cols,t);
+      sortable($('view'),t,draw);$('view').querySelectorAll('button[data-t]').forEach(function(b){b.onclick=function(){openTable(b.dataset.t)}})}
+    draw();
+  });
+}
+function openTable(name){
+  var off=0,LIM=50,last;
+  function load(){$('view').innerHTML='<div class="load">Loading…</div>';return rpc('admin_table_rows',{p_table:name,p_limit:LIM,p_offset:off}).then(function(r){last=r;draw()}).catch(function(e){$('view').innerHTML='<div class="card empty">'+esc(e.message)+'</div>'})}
+  function draw(){
+    var rows=last.rows,keys=[];rows.forEach(function(r){Object.keys(r).forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)})});
+    var cols=keys.map(function(k){return {k:k,f:function(v){if(v&&typeof v==='object')return '<span class="j" data-j="'+esc(JSON.stringify(v,null,2))+'">{…}</span>';if(/_at$|^created|^last_seen|joined_at/.test(k)&&v)return '<span title="'+esc(dt(v))+'">'+esc(ago(v))+'</span>';return esc(v)}}});
+    $('view').innerHTML='<div class="tools"><button class="btn g" id="bk">‹ All tables</button><b>'+esc(name)+'</b><span class="pill">'+fmtN(last.total)+' rows</span><button class="btn g" id="tcsv">Export this page (CSV)</button></div>'+tableHTML(cols,rows)+'<div class="pager"><button class="btn g" id="pp" '+(off?'':'disabled')+'>‹ Prev</button><span>'+(rows.length?off+1:0)+'–'+(off+rows.length)+' of '+fmtN(last.total)+'</span><button class="btn g" id="pn" '+(off+LIM<last.total?'':'disabled')+'>Next ›</button></div>';
+    $('bk').onclick=function(){show('tables')};$('pp').onclick=function(){off=Math.max(0,off-LIM);load()};$('pn').onclick=function(){off+=LIM;load()};$('tcsv').onclick=function(){csv(keys.map(function(k){return{k:k}}),rows,'abhaya-'+name)};
+    $('view').querySelectorAll('.j').forEach(function(s){s.onclick=function(){$('dt').textContent=name;$('dp').textContent=s.dataset.j;dlg.showModal()}});
+  }
+  load();
+}
+function vPrivacy(){
+  $('view').innerHTML='<div class="card" style="max-width:820px"><h3>What this panel can and cannot see</h3>'+
+  '<p><b>Can see:</b> user list (name, email, phone, sign-up and last-seen time, app version, battery %), circles and memberships, alert history (type, who, when), app releases, table sizes and row counts, readable rows of the safe tables.</p>'+
+  '<p><b>Cannot see (by design):</b> exact locations or GPS history, period tracker data, app usage, private notes, to-dos, expenses, timetables, push tokens, invite codes. These tables show only row counts. This matches what the website tells users: only circle members see their location.</p>'+
+  '<p><b>Access:</b> read-only. Only accounts listed in the <code>admins</code> table can call the panel’s database functions; everyone else gets “not admin”. The page itself holds only the public app key, never a secret key.</p>'+
+  '<p><b>To add another admin:</b> in Supabase SQL editor run <code>insert into public.admins(user_id,email) select id,email from auth.users where email=\'name@example.com\';</code></p></div>';
+}
+
+/* ---------- demo data (?demo=1) ---------- */
+function demo(fn,a){
+  var N=['Aarav Sharma','Neha Sharma','Rohit Sharma','Anaya Sharma','Megha Vyas','Karan Joshi','Pooja Jain','Vikas Patel','Sana Khan','Dev Malhotra','Ritu Verma','Amit Rao','Isha Gupta','Nikhil Soni'];
+  var now=Date.now(),H=36e5,D=864e5;
+  if(fn==='is_admin')return true;
+  if(fn==='admin_overview'){var sb=[];for(var i=29;i>=0;i--)sb.push({day:new Date(now-i*D).toISOString().slice(0,10),n:Math.max(0,Math.round(2+Math.sin(i/3)*2+((i*7)%4)))});
+    return {users_total:128,users_7d:19,users_30d:61,active_24h:74,active_7d:103,circles_total:41,members_total:156,sharing_paused:9,places_total:97,alerts_24h:63,alerts_7d:402,sos_30d:2,points_24h:38211,points_total_est:812340,stale_tracking:6,db_size_bytes:212*1048576,
+      versions:{'3.97':88,'3.90':21,'2.84':11,'unknown':8},platforms:{android:117,web:11},signups_by_day:sb,alerts_by_type_30d:{place_enter:420,place_exit:402,low_battery:140,drive_start:88,speed:31,no_update:24,sos:2},latest_release:{version_code:208,version_name:'3.97'}}}
+  if(fn==='admin_users'){var rows=N.map(function(n,i){return {id:'u'+i,email:n.split(' ')[0].toLowerCase()+'@example.com',full_name:n,phone:i%3?'+91 98'+(10000000+i*91234):null,created_at:new Date(now-(i*5+2)*D).toISOString(),last_sign_in_at:new Date(now-i*H*7).toISOString(),provider:i%2?'google':'email',circles:i%5?1:2,sharing:i%6?true:false,app_version:i%4?'3.97':'2.84',platform:i%7?'android':'web',last_seen:new Date(now-i*H*5.5).toISOString(),battery:20+(i*7)%80,last_location_at:new Date(now-i*H*4).toISOString()}});
+    var q=(a.p_q||'').toLowerCase();if(q)rows=rows.filter(function(r){return (r.full_name+r.email).toLowerCase().indexOf(q)>=0});return {total:rows.length,rows:rows}}
+  if(fn==='admin_circles')return {total:5,rows:['Sharma Family','Vyas Family','College Gang','Joshi Home','Office Team'].map(function(n,i){return {id:'c'+i,name:n,created_at:new Date(now-i*9*D).toISOString(),owner:N[i],members:4-(i%3),sharing:3-(i%2),places:2+i,alerts_7d:30+i*11,member_names:N.slice(i,i+4).join(', ')}})}
+  if(fn==='admin_alerts'){var T=['place_enter','place_exit','low_battery','drive_start','sos','no_update','speed'];var rs=[];for(var i=0;i<30;i++){var t=T[i%T.length];if(!a.p_type||a.p_type===t)rs.push({id:i,created_at:new Date(now-i*H*1.3).toISOString(),type:t,title:t==='sos'?'SOS from '+N[i%6]:N[i%6]+' · '+t.replace('_',' '),circle:'Sharma Family',who:N[i%6],push_sent:true})}return rs}
+  if(fn==='admin_tables')return [['profiles',128,1],['circles',41,1],['circle_members',156,1],['devices',140,1],['alerts',5210,1],['places',97,1],['app_releases',1,1],['locations',812340,0],['latest_location',120,0],['period_cycles',14,0],['usage_daily',830,0],['reminders',210,0],['todos',320,0],['expenses',640,0]].map(function(x){return {name:x[0],rows:x[1],estimated:x[1]>200000,size_bytes:x[1]*(x[0]==='locations'?120:400),browsable:!!x[2]}})
+  if(fn==='admin_table_rows'){var rr=[];for(var i=0;i<12;i++)rr.push(a.p_table==='profiles'?{id:'u'+i,full_name:N[i],phone:'+91 98'+(10000000+i*91234),created_at:new Date(now-i*D).toISOString()}:{id:i,name:N[i],created_at:new Date(now-i*D).toISOString(),meta:{a:1,b:[1,2]}});return {total:12,rows:rr}}
+  return null;
+}
+
+/* ---------- boot ---------- */
+if(DEMO){S.sess={email:'demo'};start()}else{loadSess();if(S.sess)start().catch(function(){$('login').classList.remove('hide');$('app').classList.add('hide')})}
+window.dlg=$('dlg');
+})();
+</script>
+</body>
+</html>
