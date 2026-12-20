@@ -526,6 +526,22 @@ main,footer{position:relative;z-index:1}
 }
 
 .appf.mapbg{display:block}img.appf{display:block;object-fit:cover;pointer-events:none;-webkit-user-drag:none}.tap{display:none!important}img.appf[data-r=map],img.appf[data-r=places],img.appf[data-r=history]{background:transparent}
+/* ===== v10: smoothness ===== */
+#prog{width:100%!important;transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+/* aurora: no blur / blend, plain gradients, GPU transforms only */
+.aurora i{filter:none!important;mix-blend-mode:normal!important;will-change:transform;background:radial-gradient(closest-side,color-mix(in srgb,var(--v) 30%,transparent),transparent)!important;opacity:.55}
+.aurora:after{display:none!important}
+/* glass: keep the look with translucent fills, drop the live blur */
+.tile,.tl li,.facts>div,.pill,.ncard,details,.mini div,.stop .card,.tlabel,.float{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tile:before,.dive .vis:before,.tstop .tphone:before{filter:none!important;background:radial-gradient(closest-side,var(--c,var(--v)),transparent)!important}
+.grad{animation:none!important}
+.halo{will-change:transform}
+.btn.xl:after{animation-duration:5s}
+/* skip rendering far-away sections until needed */
+.tstop{contain:layout paint}
+img.appf,.mapbg{will-change:auto}
+html{scroll-behavior:auto}
+
 </style>
 </head>
 <body>
@@ -927,12 +943,11 @@ main,footer{position:relative;z-index:1}
   var hroad=document.getElementById('road'),hnums=[].slice.call(document.querySelectorAll('.stop .num'));
   function roadTick(){if(!hroad)return;var r=hroad.getBoundingClientRect(),y=innerHeight*.62,p=Math.min(1,Math.max(0,(y-r.top)/r.height));
     hroad.style.setProperty('--rp',p.toFixed(3));hnums.forEach(function(n){var b=n.getBoundingClientRect();n.classList.toggle('on',b.top+b.height/2<y)})}
-  function onScroll(){roadTick();var d=document.documentElement;prog.style.width=(scrollY/(d.scrollHeight-innerHeight)*100)+'%';tourTick()}
+  var _t=0,_d=document.documentElement;function doScroll(){_t=0;roadTick();prog.style.transform='scaleX('+(scrollY/(_d.scrollHeight-innerHeight)).toFixed(4)+')';tourTick()}function onScroll(){if(!_t){_t=1;requestAnimationFrame(doScroll)}}
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
   var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,n=+el.dataset.n,t0=performance.now();
     (function step(t){var k=Math.min(1,(t-t0)/1300);k=1-Math.pow(1-k,3);el.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(step)})(t0)})},{threshold:.6});
   document.querySelectorAll('.facts b[data-n]').forEach(function(el){cio.observe(el)});
-  document.querySelectorAll('.tile').forEach(function(t){t.addEventListener('mousemove',function(e){var b=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-b.left)+'px');t.style.setProperty('--my',(e.clientY-b.top)+'px')})});
   document.querySelectorAll('.phone').forEach(function(p){p.addEventListener('click',function(){p.classList.add('live')})});
   document.addEventListener('click',function(e){document.querySelectorAll('.phone.live').forEach(function(p){if(!p.contains(e.target))p.classList.remove('live')})});
 
