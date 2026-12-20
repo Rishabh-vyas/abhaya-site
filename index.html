@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhaya · Fearless, together — family safety &amp; live location</title>
+<meta name="description" content="Abhaya keeps your family connected: live location, SOS, safe walk, place alerts, find-my-phone and a whole day-planner in one private circle.">
+<meta name="theme-color" content="#0f0c16">
+<meta property="og:title" content="Abhaya · Fearless, together">
+<meta property="og:description" content="Live location, SOS, safe walk, place alerts and everyday family tools in one private circle.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='46' fill='%23251a2e'/%3E%3Cpath d='M22 100A78 78 0 0 1 178 100Q158 86 139 100Q119 86 100 100Q81 86 61 100Q42 86 22 100Z' fill='%23c993dc'/%3E%3Ccircle cx='80' cy='128' r='10' fill='%23e8f3ff'/%3E%3Crect x='70' y='139' width='20' height='36' rx='10' fill='%23e8f3ff'/%3E%3Ccircle cx='112' cy='144' r='8' fill='%23f6c75c'/%3E%3Crect x='104' y='153' width='16' height='22' rx='8' fill='%23f6c75c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400..700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0c16; --bg2:#140f1c; --card:#1a1524; --card2:#221b2e; --line:rgba(255,255,255,.08);
+  --tx:#f3eefa; --dim:#a79db9; --v:#c993dc; --v2:#b36fd0; --vd:#3b2147; --gold:#f6c75c;
+  --mint:#6fe3b5; --coral:#ff6b6b; --sky:#7cc4f5; --r:26px;
+  --head:'Bricolage Grotesque',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif; --hand:'Patrick Hand','Comic Sans MS',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--tx);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+section{position:relative;padding:clamp(64px,9vw,120px) 0}
+h1,h2,h3{font-family:var(--head);line-height:1.04;letter-spacing:-.03em;font-weight:700}
+h2{font-size:clamp(34px,5.2vw,60px)}
+h3{font-size:22px;letter-spacing:-.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--v);margin-bottom:18px}
+.eyebrow:before{content:"";width:26px;height:2px;border-radius:2px;background:currentColor}
+.lead{color:var(--dim);font-size:clamp(17px,1.6vw,20px);max-width:640px;margin-top:18px}
+.grad{background:linear-gradient(100deg,var(--v) 0%,#f0b6ff 40%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hand{font-family:var(--hand);font-weight:400;letter-spacing:0}
+
+/* glow background blobs */
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;z-index:0}
+.b1{width:520px;height:520px;background:#6d3a99;left:-160px;top:-80px}
+.b2{width:420px;height:420px;background:#3a2a7a;right:-120px;top:120px}
+
+/* ---------- header ---------- */
+header.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
+header.nav .bar{display:flex;align-items:center;justify-content:space-between;height:68px;margin-top:12px;padding:0 14px 0 18px;border:1px solid transparent;border-radius:22px;transition:.3s}
+header.nav.stuck .bar{background:rgba(20,15,28,.72);border-color:var(--line);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--hand);font-size:30px;color:var(--gold);line-height:1}
+.brand svg{width:38px;height:38px}
+.links{display:flex;gap:6px}
+.links a{padding:9px 15px;border-radius:14px;font-weight:600;font-size:15px;color:var(--dim);transition:.2s}
+.links a:hover{color:var(--tx);background:rgba(255,255,255,.06)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:14px 24px;border-radius:18px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;font-family:var(--body);color:var(--tx)}
+.btn.p{background:linear-gradient(135deg,var(--v),var(--v2));color:#1a0f22;box-shadow:0 10px 30px rgba(201,147,220,.32)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(201,147,220,.45)}
+.btn.g{background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.btn.g:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.btn.sm{padding:10px 18px;font-size:15px;border-radius:14px}
+.menu{display:none;background:none;border:0;color:var(--tx);font-size:26px;padding:8px}
+@media(max-width:860px){
+  .links{position:absolute;top:84px;left:0;right:0;flex-direction:column;background:rgba(20,15,28,.96);border:1px solid var(--line);border-radius:22px;padding:12px;display:none;backdrop-filter:blur(16px)}
+  .links.open{display:flex}.links a{padding:14px 16px;font-size:17px}
+  .menu{display:block}.nav .btn.sm{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{padding-top:150px;padding-bottom:70px;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(46px,7.4vw,98px);margin:6px 0 4px}
+.tagline{font-family:var(--hand);font-size:clamp(21px,2.3vw,30px);color:var(--gold);margin:6px 0 6px;display:flex;align-items:center;gap:10px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--dim)}
+.pill svg{color:var(--v)}
+.stage{position:relative;min-height:640px;display:grid;place-items:center;perspective:1200px}
+.halo{position:absolute;width:480px;height:480px;border-radius:50%;border:1px dashed rgba(201,147,220,.28);animation:spin 60s linear infinite}
+.halo.h2{width:640px;height:640px;border-color:rgba(255,255,255,.07);animation-duration:90s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:980px){.hero .grid{grid-template-columns:1fr}.stage{min-height:600px;margin-top:20px}.hero{padding-top:128px}}
+
+/* phone */
+.phone{position:relative;width:282px;height:578px;border-radius:46px;background:#0b0810;border:9px solid #2b2335;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1.5px rgba(255,255,255,.08) inset,0 0 80px rgba(201,147,220,.18);overflow:hidden;flex:none;transition:transform .25s ease-out}
+.phone:before{content:"";position:absolute;top:9px;left:50%;width:84px;height:22px;margin-left:-42px;background:#0b0810;border-radius:14px;z-index:20}
+.scr{position:absolute;inset:0;background:var(--bg2);color:var(--tx);font-size:12px;line-height:1.35;overflow:hidden}
+.sb{position:absolute;top:10px;left:22px;right:22px;display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;z-index:15}
+.float{position:absolute;z-index:5;background:rgba(26,21,36,.92);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:18px;padding:11px 14px;display:flex;gap:11px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:13px;line-height:1.3;animation:bob 6s ease-in-out infinite}
+.float b{display:block;font-size:13.5px}
+.float span.ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
+.f1{left:-46px;top:84px}.f2{right:-52px;top:250px;animation-delay:-2s}.f3{left:-34px;bottom:96px;animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media(max-width:560px){.f1{left:-4px;top:16px;transform-origin:left}.f2{right:-4px;top:330px}.f3{display:none}.halo{width:340px;height:340px}.halo.h2{width:460px;height:460px}}
+
+/* map screen */
+.map{position:absolute;inset:0}
+.hdr{position:absolute;top:34px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:12}
+.hdr .rd{width:34px;height:34px;border-radius:50%;background:rgba(20,15,28,.9);border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+.hdr .chip{padding:7px 14px;border-radius:99px;background:rgba(20,15,28,.9);border:1px solid var(--line);font-weight:700;font-size:11.5px;display:flex;gap:6px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(111,227,181,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(111,227,181,0)}100%{box-shadow:0 0 0 0 rgba(111,227,181,0)}}
+.av{position:absolute;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#14101a;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.5);z-index:8}
+.av:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid currentColor;opacity:.0;animation:ring 2.6s infinite}
+@keyframes ring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.a1{background:var(--v);color:var(--v)}.a2{background:var(--gold);color:var(--gold)}.a3{background:var(--mint);color:var(--mint)}
+.a1 span,.a2 span,.a3 span{color:#14101a}
+.mv1{offset-path:path("M30 330 C70 300 90 260 120 250 S170 190 200 160");animation:mv 14s ease-in-out infinite alternate;offset-rotate:0deg;left:0;top:0}
+.mv2{offset-path:path("M60 120 C90 120 130 100 170 110 S220 140 230 190");animation:mv 18s ease-in-out infinite alternate-reverse;offset-rotate:0deg;left:0;top:0}
+@keyframes mv{from{offset-distance:0%}to{offset-distance:100%}}
+.tools{position:absolute;right:11px;bottom:124px;display:flex;flex-direction:column;gap:9px;z-index:12}
+.tools i{width:36px;height:36px;border-radius:50%;background:rgba(20,15,28,.92);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;color:var(--v);font-size:16px}
+.sos{position:absolute;left:12px;bottom:88px;width:54px;height:54px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;z-index:12;box-shadow:0 0 0 0 rgba(255,107,107,.6);animation:sosp 2.4s infinite}
+@keyframes sosp{70%{box-shadow:0 0 0 16px rgba(255,107,107,0)}100%{box-shadow:0 0 0 0 rgba(255,107,107,0)}}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:68px;background:#171121;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:13;padding-bottom:6px}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:var(--dim);font-weight:600}
+.tabs div svg{font-size:19px}
+.tabs .on{color:var(--v)}.tabs .on svg{background:rgba(201,147,220,.18);width:46px;height:26px;padding:3px 13px;border-radius:14px;box-sizing:border-box}
+
+/* strip */
+.strip{padding:22px 0;border-block:1px solid var(--line);background:rgba(255,255,255,.02);overflow:hidden}
+.marq{display:flex;gap:46px;width:max-content;animation:marq 38s linear infinite}
+.marq span{font-family:var(--hand);font-size:25px;color:var(--dim);white-space:nowrap;display:flex;align-items:center;gap:46px}
+.marq span:after{content:"☂";color:var(--v);font-size:20px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.stat{padding:26px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font-family:var(--head);font-size:clamp(34px,4vw,52px);letter-spacing:-.04em;line-height:1}
+.stat span{color:var(--dim);font-size:15px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:54px}
+.tile{position:relative;padding:26px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .3s,border-color .3s,background .3s}
+.tile:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c,var(--v)) 55%,transparent);background:var(--card2)}
+.tile:before{content:"";position:absolute;width:160px;height:160px;right:-50px;top:-60px;border-radius:50%;background:var(--c,var(--v));opacity:.14;filter:blur(30px);transition:.3s}
+.tile:hover:before{opacity:.3}
+.tile .ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c,var(--v)) 18%,transparent);color:var(--c,var(--v));margin-bottom:20px}
+.tile h3{margin-bottom:8px}
+.tile p{color:var(--dim);font-size:15px;line-height:1.5}
+.tile.w2{grid-column:span 2}
+@media(max-width:980px){.bento{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.tile.w2{grid-column:auto}}
+
+/* road */
+.roadsec{background:linear-gradient(180deg,transparent,rgba(111,58,153,.12),transparent)}
+.road{position:relative;margin-top:60px;display:grid;gap:34px}
+.road svg.path{position:absolute;left:50%;top:0;height:100%;width:120px;transform:translateX(-50%);z-index:0;overflow:visible}
+.stop{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.stop .card{padding:28px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);max-width:460px;transition:.3s}
+.stop .card:hover{border-color:rgba(201,147,220,.5);transform:translateY(-4px)}
+.stop:nth-child(even) .card{grid-column:2;margin-left:64px}
+.stop:nth-child(odd) .card{grid-column:1;justify-self:end;margin-right:64px}
+.road svg.path path{vector-effect:non-scaling-stroke}
+.stop .num{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--v),var(--v2));display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:24px;color:#1a0f22;box-shadow:0 0 0 8px var(--bg),0 0 0 9px rgba(201,147,220,.4),0 0 40px rgba(201,147,220,.5);z-index:2}
+.stop .card h3{margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.stop .card p{color:var(--dim);font-size:15.5px}
+.stop .card h3 svg{color:var(--v);font-size:24px}
+@media(max-width:760px){
+  .road svg.path{left:29px;transform:none}
+  .stop{grid-template-columns:1fr;padding-left:76px}
+  .stop:nth-child(n) .card{grid-column:1;justify-self:stretch;max-width:none;margin:0}
+  .stop .num{left:29px;top:36px;transform:translate(-50%,0);width:48px;height:48px;font-size:20px}
+}
+
+/* deep dives */
+.dive{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.dive.flip .copy{order:2}
+.dive h2{font-size:clamp(32px,4.4vw,52px)}
+.list{display:grid;gap:14px;margin-top:30px}
+.list li{list-style:none;display:flex;gap:14px;align-items:flex-start;color:#d7cfe6;font-size:16.5px}
+.list li svg{margin-top:5px;color:var(--c,var(--v));font-size:20px;background:color-mix(in srgb,var(--c,var(--v)) 16%,transparent);border-radius:8px;padding:3px;box-sizing:content-box}
+.dive .vis{display:grid;place-items:center;position:relative}
+.dive .vis:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--c,var(--v)),transparent 65%);opacity:.22;filter:blur(20px)}
+@media(max-width:900px){.dive{grid-template-columns:1fr;gap:40px}.dive.flip .copy{order:0}}
+
+/* in-phone screens */
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1a1426;border-radius:24px 24px 0 0;padding:14px 14px 18px;z-index:10;border-top:1px solid var(--line)}
+.grab{width:36px;height:4px;border-radius:3px;background:#4a3f5c;margin:0 auto 12px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0}
+.row .ab{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#14101a;font-size:13px;flex:none}
+.row small{color:var(--dim);display:block;font-size:10.5px}
+.row b{font-size:12.5px}
+.row .r{margin-left:auto;text-align:right;font-size:10.5px;color:var(--dim)}
+.bat{display:inline-block;width:20px;height:9px;border:1.5px solid var(--dim);border-radius:3px;position:relative;margin-left:4px;vertical-align:middle}
+.bat i{position:absolute;inset:1px;background:var(--mint);border-radius:1px;width:70%}
+.big{font-family:var(--head);font-weight:700;letter-spacing:-.03em}
+.btn2{display:grid;place-items:center;padding:11px;border-radius:14px;font-weight:800;font-size:12px}
+.sosfull{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#6a1b24,#1c0c12 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.sosbtn{width:130px;height:130px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:34px;color:#fff;animation:sosp 2.4s infinite;box-shadow:0 0 0 0 rgba(255,107,107,.6)}
+.wave{display:flex;gap:3px;align-items:center;height:30px}
+.wave i{width:3px;border-radius:2px;background:var(--v);animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.3)}}
+.pl{position:absolute;border-radius:50%;background:rgba(201,147,220,.14);border:2px solid var(--v)}
+.pl em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;font-size:22px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.07);font-size:10.5px;font-weight:700}
+.chips .on{background:rgba(201,147,220,.25);color:var(--v)}
+.tg{position:relative;width:34px;height:20px;border-radius:12px;background:var(--v);flex:none}
+.tg:after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#1a0f22}
+.prog{height:7px;border-radius:5px;background:#2e2540;overflow:hidden}.prog i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--sky),#9fe0ff)}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:10px;color:var(--dim)}
+.calg b{display:grid;place-items:center;aspect-ratio:1;border-radius:9px;font-weight:600;color:var(--tx);font-size:10.5px;position:relative}
+.calg b.t{background:var(--v);color:#1a0f22;font-weight:800}
+.calg b.g:after{content:"";position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.calg b.m:after{content:"";position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--mint)}
+
+/* all-in-one grid */
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px}
+.mini div{display:flex;gap:16px;padding:22px;border-radius:22px;background:var(--card);border:1px solid var(--line);transition:.25s}
+.mini div:hover{background:var(--card2);transform:translateY(-4px)}
+.mini .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;flex:none;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.mini h3{font-size:18px;margin-bottom:3px}.mini p{font-size:14.5px;color:var(--dim);line-height:1.45}
+@media(max-width:900px){.mini{grid-template-columns:1fr 1fr}}@media(max-width:600px){.mini{grid-template-columns:1fr}}
+
+/* privacy */
+.priv{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;margin-top:50px}
+.priv .big-c{padding:40px;border-radius:32px;background:linear-gradient(145deg,#2a1838,#161021);border:1px solid rgba(201,147,220,.25);position:relative;overflow:hidden}
+.priv .big-c svg.umb{position:absolute;right:-30px;bottom:-40px;width:300px;opacity:.18}
+.priv .big-c h3{font-size:30px;margin-bottom:14px}.priv .big-c p{color:#cdbfe0;max-width:420px}
+.priv .col{display:grid;gap:14px}
+.priv .col div{display:flex;gap:16px;padding:22px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.priv .col .ic{font-size:24px;color:var(--mint);margin-top:2px}
+.priv .col b{display:block;font-size:17px;margin-bottom:2px;font-family:var(--head);letter-spacing:-.01em}
+.priv .col span{font-size:14.5px;color:var(--dim)}
+@media(max-width:900px){.priv{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px;margin:50px auto 0;display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 24px;transition:.25s}
+details[open]{border-color:rgba(201,147,220,.45);background:var(--card2)}
+summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--head);letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:28px;color:var(--v);transition:.25s;font-weight:400}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--dim);padding:0 0 22px;font-size:16px}
+
+/* cta */
+.cta{margin:0 auto;padding:clamp(44px,7vw,84px) 24px;border-radius:44px;text-align:center;background:radial-gradient(circle at 50% 0%,#5a2a82,#241437 55%,#150e20);border:1px solid rgba(201,147,220,.3);position:relative;overflow:hidden}
+.cta svg.umb{width:104px;height:104px;margin:0 auto 22px;display:block;animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 16px 30px rgba(201,147,220,.4))}
+.cta h2{font-size:clamp(38px,6vw,76px)}
+.cta .lead{margin-inline:auto}
+.cta .ctas{justify-content:center}
+.dis{opacity:.55;pointer-events:none}
+.note{font-size:13.5px;color:var(--dim);margin-top:18px}
+footer{border-top:1px solid var(--line);padding:46px 0 60px;color:var(--dim);font-size:15px}
+footer .row2{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .brand{font-size:28px}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}footer nav a:hover{color:var(--tx)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
+<symbol id="i-sos" viewBox="0 0 24 24"><path d="M12 3l9 16H3L12 3z"/><path d="M12 10v4M12 17v.01"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6l8-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17z"/><path d="M10 21a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="M11 21l2-6-3-3 1-5 3 2 3 1M9 12l-3 2M13 15l3 6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M3 8c-1 2.5-1 5.5 0 8M21 8c1 2.5 1 5.5 0 8"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h6a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 8h6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a3 3 0 0 1 3-3h11v4"/><rect x="3.5" y="7.5" width="17" height="12.5" rx="3"/><circle cx="16.5" cy="13.7" r="1.2"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12.5" height="12" rx="3"/><path d="M15.5 10.5l5.5-3v9l-5.5-3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14.4c2.6.1 4.1 1.6 4.5 4.6"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l1.7-4.5A2 2 0 0 1 8.6 5h6.8a2 2 0 0 1 1.9 1.5L19 11v5M3.5 16h17v2.5h-17z"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l9-12h-6.5L13 2z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 6-8 11-8 11z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c2.5 3 3.5 4.5 3.5 6.5a3.5 3.5 0 0 1-7 0C8.5 7.5 9.5 6 12 3zM4 15h16c0 3-3.5 5-8 5s-8-2-8-5z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></symbol>
+<symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4v-9z"/></symbol>
+<symbol id="i-hist" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5M3.5 4v4.5H8M12 7.5V12l3 2"/></symbol>
+
+<!-- umbrella logo -->
+<symbol id="logo" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="46" fill="#241631"/>
+  <rect x=".5" y=".5" width="199" height="199" rx="45.5" fill="none" stroke="#c993dc" stroke-opacity=".55"/>
+  <g transform="translate(100 100) scale(1.05) translate(-100 -92)">
+    <path d="M22 100A78 78 0 0 1 178 100Q158 86 139 100Q119 86 100 100Q81 86 61 100Q42 86 22 100Z" fill="#c993dc"/>
+    <path d="M100 24Q77 58 80 94M100 24Q123 58 120 94M100 24V96" stroke="#241631" stroke-width="2.5" opacity=".35" fill="none"/>
+    <path d="M100 24V13" stroke="#f6c75c" stroke-width="4.5" stroke-linecap="round"/><circle cx="100" cy="10" r="5" fill="#f6c75c"/>
+    <circle cx="80" cy="120" r="9" fill="#e8f3ff"/><rect x="70" y="131" width="20" height="40" rx="10" fill="#e8f3ff"/>
+    <circle cx="110" cy="138" r="7" fill="#f6c75c"/><rect x="103" y="147" width="14" height="24" rx="7" fill="#f6c75c"/>
+    <path d="M88 145L104 152" stroke="#e8f3ff" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M56 178H144" stroke="#b36fd0" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</symbol>
+</defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#top" aria-label="Abhaya home"><svg><use href="#logo"/></svg>Abhaya</a>
+      <nav class="links" id="links">
+        <a href="#features">Features</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#life">Daily life</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:6px">
+        <a class="btn p sm" href="#get">Get the app <svg class="i"><use href="#i-arrow"/></svg></a>
+        <button class="menu" id="menu" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow rv">Family safety · live location · daily life</div>
+      <h1 class="rv d1">Fearless,<br><span class="grad">together.</span></h1>
+      <div class="tagline rv d2"><svg class="i" style="font-size:28px"><use href="#i-heart"/></svg>अभय — an umbrella over the people you love</div>
+      <p class="lead rv d2">Abhaya keeps your family one tap away. See everyone live on a map, get alerted when they reach home, raise an SOS in a second — and plan the whole day together, from the same private circle.</p>
+      <div class="ctas rv d3">
+        <a class="btn p" href="#get"><svg class="i"><use href="#i-down"/></svg>Download for Android</a>
+        <a class="btn g" href="#features">Explore features</a>
+      </div>
+      <div class="pills rv d3">
+        <span class="pill"><svg class="i"><use href="#i-pin"/></svg>Live map</span>
+        <span class="pill"><svg class="i"><use href="#i-sos"/></svg>1-tap SOS</span>
+        <span class="pill"><svg class="i"><use href="#i-shield"/></svg>Private circle</span>
+        <span class="pill"><svg class="i"><use href="#i-bolt"/></svg>Works in background</span>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="halo"></div><div class="halo h2"></div>
+      <div class="phone" id="heroPhone">
+        <div class="scr">
+          <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="map">
+            <svg viewBox="0 0 264 560" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">
+              <rect width="264" height="560" fill="#15111d"/>
+              <path d="M-10 90C60 70 120 110 190 80S260 60 280 70V0H-10z" fill="#1b2a2c" opacity=".7"/>
+              <path d="M150 560c10-70 40-110 120-130V560z" fill="#1b2a2c" opacity=".7"/>
+              <g fill="none" stroke="#2a2335" stroke-width="9" stroke-linecap="round">
+                <path d="M-10 300C70 280 110 240 170 160S250 80 280 60"/><path d="M40 -10C60 100 80 200 60 300S50 480 70 570"/><path d="M-10 420C80 400 160 430 280 380"/><path d="M200 -10C190 80 210 200 190 320S220 480 230 570"/>
+              </g>
+              <g fill="none" stroke="#352c42" stroke-width="3" stroke-linecap="round">
+                <path d="M-10 190H280M-10 360H280M120 -10V570M10 470H280"/>
+              </g>
+              <path d="M30 330C70 300 90 260 120 250S170 190 200 160" fill="none" stroke="#c993dc" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity=".8"/>
+              <circle cx="132" cy="360" r="62" fill="#c993dc" fill-opacity=".13" stroke="#c993dc" stroke-width="2.2"/>
+              <circle cx="132" cy="360" r="62" fill="none" stroke="#c993dc" stroke-width="9" opacity=".12"/>
+              <circle cx="132" cy="360" r="5" fill="#c993dc"/>
+              <text x="132" y="360" font-size="24" text-anchor="middle" dy="-14">🏠</text>
+            </svg>
+            <div class="av a1 mv1"><span>M</span></div>
+            <div class="av a2 mv2"><span>D</span></div>
+            <div class="av a3" style="left:138px;top:372px"><span>R</span></div>
+          </div>
+          <div class="hdr"><div class="rd"><svg class="i"><use href="#i-menu"/></svg></div><div class="chip"><span class="dot"></span>Our Family</div><div class="rd"><svg class="i"><use href="#i-bell"/></svg></div></div>
+          <div class="sos">SOS</div>
+          <div class="tools"><i><svg class="i"><use href="#i-locate"/></svg></i><i><svg class="i"><use href="#i-users"/></svg></i><i><svg class="i"><use href="#i-layers"/></svg></i><i><svg class="i"><use href="#i-walk"/></svg></i><i><svg class="i"><use href="#i-mic"/></svg></i></div>
+          <div class="tabs"><div class="on"><svg class="i"><use href="#i-pin"/></svg>Location</div><div><svg class="i"><use href="#i-home"/></svg>Places</div><div><svg class="i"><use href="#i-hist"/></svg>History</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div></div>
+        </div>
+      </div>
+      <div class="float f1"><span class="ic" style="background:rgba(111,227,181,.16);color:var(--mint)">🏠</span><div><b>Mom reached Home</b>Just now · battery 82%</div></div>
+      <div class="float f2"><span class="ic" style="background:rgba(255,107,107,.16);color:var(--coral)"><svg class="i"><use href="#i-sos"/></svg></span><div><b>SOS · one tap</b>Everyone is alerted</div></div>
+      <div class="float f3"><span class="ic" style="background:rgba(246,199,92,.16);color:var(--gold)"><svg class="i"><use href="#i-walk"/></svg></span><div><b>Safe Walk on</b>Arrive by 7:30 pm</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- marquee -->
+<div class="strip" aria-hidden="true">
+  <div class="marq">
+    <span>#FearlessTogether</span><span>#FamilyFirst</span><span>#StaySafe</span><span>#LiveLocation</span><span>#OneTapSOS</span><span>#SafeWalk</span><span>#AbhayaApp</span><span>#HomeSafeHome</span>
+    <span>#FearlessTogether</span><span>#FamilyFirst</span><span>#StaySafe</span><span>#LiveLocation</span><span>#OneTapSOS</span><span>#SafeWalk</span><span>#AbhayaApp</span><span>#HomeSafeHome</span>
+  </div>
+</div>
+
+<!-- ============ FEATURES BENTO ============ -->
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow rv">Everything in one circle</div>
+    <h2 class="rv d1">One app for the<br><span class="grad">people who matter.</span></h2>
+    <p class="lead rv d2">Safety first — and then every little thing a family needs to run the day. No juggling five different apps.</p>
+
+    <div class="bento">
+      <div class="tile w2 rv" style="--c:var(--v)"><div class="ic"><svg class="i"><use href="#i-pin"/></svg></div><h3>Live family map</h3><p>See every member as a moving dot with battery, speed and “here for 25 min”. Track one person, draw the road route, or just glance and relax.</p></div>
+      <div class="tile rv d1" style="--c:var(--coral)"><div class="ic"><svg class="i"><use href="#i-sos"/></svg></div><h3>SOS</h3><p>One tap alerts the whole circle with your location. The torch even blinks the SOS signal.</p></div>
+      <div class="tile rv d2" style="--c:var(--mint)"><div class="ic"><svg class="i"><use href="#i-home"/></svg></div><h3>Place alerts</h3><p>Home, school, work — know the moment someone arrives or leaves.</p></div>
+      <div class="tile rv" style="--c:var(--gold)"><div class="ic"><svg class="i"><use href="#i-walk"/></svg></div><h3>Safe Walk</h3><p>Set a timer for your walk. If you don’t arrive, family is told.</p></div>
+      <div class="tile rv d1" style="--c:var(--sky)"><div class="ic"><svg class="i"><use href="#i-phone"/></svg></div><h3>Find my phone</h3><p>Make a family member’s phone ring loudly, even on silent.</p></div>
+      <div class="tile rv d2" style="--c:var(--v)"><div class="ic"><svg class="i"><use href="#i-mic"/></svg></div><h3>Walkie-talkie</h3><p>Hold, speak, release — a voice note lands with the circle.</p></div>
+      <div class="tile rv d3" style="--c:var(--coral)"><div class="ic"><svg class="i"><use href="#i-car"/></svg></div><h3>Crash &amp; drive alerts</h3><p>Hard impact detected? A countdown starts, then SOS goes out automatically.</p></div>
+      <div class="tile w2 rv" style="--c:var(--gold)"><div class="ic"><svg class="i"><use href="#i-bell"/></svg></div><h3>Reminders that really wake you</h3><p>Notifications or full-screen alarms for medicines, habits and to-dos — spoken aloud with your name, and shared across the circle.</p></div>
+      <div class="tile rv d1" style="--c:var(--sky)"><div class="ic"><svg class="i"><use href="#i-drop"/></svg></div><h3>Neer · water</h3><p>Tap +150 / +250 / +500 ml right from the notification.</p></div>
+      <div class="tile rv d2" style="--c:var(--mint)"><div class="ic"><svg class="i"><use href="#i-cal"/></svg></div><h3>Family calendar</h3><p>Shared events with an ISKCON / Vaishnava calendar for 186 Indian cities.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROAD ============ -->
+<section id="how" class="roadsec">
+  <div class="wrap">
+    <div style="text-align:center"><div class="eyebrow rv" style="justify-content:center">The road to peace of mind</div>
+    <h2 class="rv d1">Up and running in<br><span class="grad">four easy stops.</span></h2></div>
+    <div class="road" id="road">
+      <svg class="path" id="roadsvg" preserveAspectRatio="none" viewBox="0 0 120 1000"><path id="roadbg" d="M60 0 C 110 120, 10 200, 60 330 S 110 520, 60 660 S 10 860, 60 1000" fill="none" stroke="#2a2235" stroke-width="16" stroke-linecap="round"/><path id="roadfg" d="M60 0 C 110 120, 10 200, 60 330 S 110 520, 60 660 S 10 860, 60 1000" fill="none" stroke="#c993dc" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 14" /><path id="roadfill" d="M60 0 C 110 120, 10 200, 60 330 S 110 520, 60 660 S 10 860, 60 1000" fill="none" stroke="url(#rg)" stroke-width="16" stroke-linecap="round" opacity=".55"/><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c993dc"/><stop offset="1" stop-color="#f6c75c"/></linearGradient></defs></svg>
+      <div class="stop"><div class="num">1</div><div class="card rv"><h3><svg class="i"><use href="#i-down"/></svg>Install &amp; sign in</h3><p>Download Abhaya, sign in with phone or email, and allow location “all the time” once. A short checklist makes sure the phone keeps tracking reliably.</p></div></div>
+      <div class="stop"><div class="num">2</div><div class="card rv"><h3><svg class="i"><use href="#i-users"/></svg>Create your circle</h3><p>Make a family circle and share the 6-letter code or a link on WhatsApp. Anyone who joins appears on the map straight away.</p></div></div>
+      <div class="stop"><div class="num">3</div><div class="card rv"><h3><svg class="i"><use href="#i-home"/></svg>Add your places</h3><p>Drop a circle around home, school or work. Pick who it applies to and choose enter / leave alerts.</p></div></div>
+      <div class="stop"><div class="num">4</div><div class="card rv"><h3><svg class="i"><use href="#i-shield"/></svg>Relax — you’re covered</h3><p>Abhaya works quietly in the background. Alerts arrive only when something matters, and SOS is always one tap away.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAFETY DIVES ============ -->
+<section id="safety">
+  <div class="wrap" style="display:grid;gap:clamp(80px,11vw,150px)">
+
+    <!-- 1 Live map -->
+    <div class="dive">
+      <div class="copy">
+        <div class="eyebrow rv">Live location</div>
+        <h2 class="rv d1">Know they’re okay — <span class="grad">at a glance.</span></h2>
+        <ul class="list">
+          <li class="rv"><svg class="i"><use href="#i-check"/></svg>Smooth, real-time markers with battery, speed and how long someone has been there.</li>
+          <li class="rv d1"><svg class="i"><use href="#i-check"/></svg>Walking or cycling label, plus a driving report with hard-brake and speed stats.</li>
+          <li class="rv d2"><svg class="i"><use href="#i-check"/></svg>Tap “Distance” for the exact road route and kilometres to anyone.</li>
+          <li class="rv d3"><svg class="i"><use href="#i-check"/></svg>History of the last 30 days, day by day, with stops marked on the trail.</li>
+        </ul>
+      </div>
+      <div class="vis rv d1"><div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <svg viewBox="0 0 264 560" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0"><rect width="264" height="560" fill="#15111d"/><g fill="none" stroke="#2a2335" stroke-width="9" stroke-linecap="round"><path d="M-10 250C70 240 120 200 280 120"/><path d="M60 -10C70 150 70 300 50 570"/><path d="M-10 400C100 380 200 420 280 360"/></g><path d="M40 440C70 360 90 300 130 250S210 160 220 120" fill="none" stroke="#7cc4f5" stroke-width="5" stroke-linecap="round"/><path d="M40 440C70 360 90 300 130 250S210 160 220 120" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 7" stroke-linecap="round"/><circle cx="40" cy="440" r="8" fill="#6fe3b5" stroke="#fff" stroke-width="3"/><circle cx="220" cy="120" r="8" fill="#ff6b6b" stroke="#fff" stroke-width="3"/></svg>
+        <div class="hdr"><div class="rd"><svg class="i"><use href="#i-arrow" style="transform:scaleX(-1);transform-origin:center"/></svg></div><div class="chip">Route to Dad</div><div class="rd"></div></div>
+        <div class="sheet"><div class="grab"></div>
+          <div class="row"><div class="ab" style="background:var(--gold)">D</div><div><b>Dad</b><small>Driving · 32 km/h</small></div><div class="r">Updated now<br>Battery<span class="bat"><i></i></span></div></div>
+          <div style="display:flex;gap:8px;margin:6px 0 12px"><div class="big" style="font-size:30px">8.4 <span style="font-size:14px;color:var(--dim);font-weight:600">km</span></div><div style="margin-left:auto;color:var(--dim);font-size:11.5px;text-align:right">by road<br><b style="color:var(--tx)">≈ 19 min</b></div></div>
+          <div style="display:flex;gap:8px"><div class="btn2" style="flex:1;background:rgba(201,147,220,.18);color:var(--v)">Locate</div><div class="btn2" style="flex:1;background:rgba(255,255,255,.07)">History</div><div class="btn2" style="flex:1;background:var(--v);color:#1a0f22">Track</div></div>
+        </div></div></div></div>
+    </div>
+
+    <!-- 2 SOS -->
+    <div class="dive flip">
+      <div class="copy">
+        <div class="eyebrow rv" style="color:var(--coral)">SOS &amp; emergencies</div>
+        <h2 class="rv d1">Help, in <span style="color:var(--coral)">one second.</span></h2>
+        <ul class="list" style="--c:var(--coral)">
+          <li class="rv"><svg class="i"><use href="#i-check"/></svg>Press SOS and every member is alerted with your live location. The phone torch blinks the SOS pattern to get attention.</li>
+          <li class="rv d1"><svg class="i"><use href="#i-check"/></svg>Crash detection watches for a hard impact while driving, then gives you 30 seconds to say “I’m OK” before sending SOS.</li>
+          <li class="rv d2"><svg class="i"><use href="#i-check"/></svg>Find my phone rings a family member’s phone at full volume, even when it’s on silent.</li>
+          <li class="rv d3"><svg class="i"><use href="#i-check"/></svg>Mark it resolved and everyone is told you’re safe.</li>
+        </ul>
+      </div>
+      <div class="vis rv d1" style="--c:var(--coral)"><div class="phone"><div class="scr">
+        <div class="sosfull"><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+          <div style="font-weight:700;color:#ffb3b3;font-size:12px;letter-spacing:.12em">EMERGENCY</div>
+          <div class="sosbtn">SOS</div>
+          <div class="big" style="font-size:22px">Alert sent to 4 people</div>
+          <div style="color:#e8b9bd;font-size:12px">Live location is being shared.<br>Torch signal is on.</div>
+          <div style="display:flex;gap:8px;margin-top:8px"><div class="btn2" style="background:rgba(255,255,255,.12);padding:11px 22px">I’m safe</div><div class="btn2" style="background:#fff;color:#7a1620;padding:11px 22px">Call 112</div></div>
+        </div></div></div></div>
+    </div>
+
+    <!-- 3 Places -->
+    <div class="dive">
+      <div class="copy">
+        <div class="eyebrow rv">Places &amp; alerts</div>
+        <h2 class="rv d1">“Reached home” — <span class="grad">without asking.</span></h2>
+        <ul class="list" style="--c:var(--mint)">
+          <li class="rv"><svg class="i"><use href="#i-check"/></svg>Draw a circle from 50 m to 2 km around any place, with its own icon and name.</li>
+          <li class="rv d1"><svg class="i"><use href="#i-check"/></svg>Choose enter, leave or both, and which family members it applies to.</li>
+          <li class="rv d2"><svg class="i"><use href="#i-check"/></svg>Three sensitivity levels, so a quick drive-by doesn’t trigger a false alert.</li>
+          <li class="rv d3"><svg class="i"><use href="#i-check"/></svg>Low battery and “no update for a while” alerts, too.</li>
+        </ul>
+      </div>
+      <div class="vis rv d1" style="--c:var(--mint)"><div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <svg viewBox="0 0 264 560" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0"><rect width="264" height="560" fill="#15111d"/><g fill="none" stroke="#2a2335" stroke-width="9" stroke-linecap="round"><path d="M-10 200C80 190 160 150 280 100"/><path d="M80 -10C100 150 90 320 120 570"/><path d="M-10 330C100 320 200 360 280 300"/></g></svg>
+        <div class="pl" style="left:34px;top:110px;width:110px;height:110px;border-color:var(--v);background:rgba(201,147,220,.14)"><em>🏠</em></div>
+        <div class="pl" style="left:150px;top:230px;width:76px;height:76px;border-color:var(--mint);background:rgba(111,227,181,.13)"><em>🏫</em></div>
+        <div class="av a3" style="left:84px;top:150px"><span>M</span></div>
+        <div class="sheet" style="padding-bottom:16px"><div class="grab"></div>
+          <div class="row"><div class="ab" style="background:rgba(201,147,220,.2);font-size:18px">🏠</div><div><b>Home</b><small>Home · 200 m · Enter &amp; leave</small></div><div class="r" style="color:var(--mint);font-weight:700">Inside now</div></div>
+          <div class="row"><div class="ab" style="background:rgba(111,227,181,.2);font-size:18px">🏫</div><div><b>School</b><small>School · 150 m · Enter only</small></div><div class="r">Nobody inside</div></div>
+        </div></div></div></div>
+    </div>
+
+    <!-- 4 Safe walk + walkie -->
+    <div class="dive flip">
+      <div class="copy">
+        <div class="eyebrow rv" style="color:var(--gold)">Safe Walk &amp; voice</div>
+        <h2 class="rv d1">Walk home alone? <span class="grad">Not really.</span></h2>
+        <ul class="list" style="--c:var(--gold)">
+          <li class="rv"><svg class="i"><use href="#i-check"/></svg>Start Safe Walk with a timer and an optional destination. Family can follow along.</li>
+          <li class="rv d1"><svg class="i"><use href="#i-check"/></svg>Arrive and tap “I’m safe”. If you’re late, the circle is told automatically.</li>
+          <li class="rv d2"><svg class="i"><use href="#i-check"/></svg>Walkie-talkie: hold the mic, speak, release — a voice note reaches everyone.</li>
+          <li class="rv d3"><svg class="i"><use href="#i-check"/></svg>Voice and video calls inside the circle when you want to see a face.</li>
+        </ul>
+      </div>
+      <div class="vis rv d1" style="--c:var(--gold)"><div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div style="position:absolute;inset:60px 16px 90px;display:flex;flex-direction:column;gap:14px">
+          <div style="padding:18px;border-radius:22px;background:linear-gradient(145deg,#3a2a14,#201710);border:1px solid rgba(246,199,92,.3)">
+            <div style="display:flex;align-items:center;gap:8px;color:var(--gold);font-weight:700;font-size:12px"><svg class="i"><use href="#i-walk"/></svg>SAFE WALK ON</div>
+            <div class="big" style="font-size:46px;margin:6px 0 2px">12:40</div><div style="color:#cfc09a;font-size:12px">to reach <b style="color:#fff">Home</b> · 7:30 pm</div>
+            <div style="display:flex;gap:8px;margin-top:14px"><div class="btn2" style="flex:1;background:var(--gold);color:#241a08">I’m safe</div><div class="btn2" style="flex:1;background:rgba(255,255,255,.1)">+10 min</div></div>
+          </div>
+          <div style="padding:16px;border-radius:22px;background:var(--card);border:1px solid var(--line)">
+            <div style="font-weight:700;font-size:12px;color:var(--v);display:flex;gap:7px;align-items:center"><svg class="i"><use href="#i-mic"/></svg>WALKIE-TALKIE</div>
+            <div class="wave" style="margin:10px 0 4px;height:34px"><i style="height:30%;animation-delay:0s"></i><i style="height:80%;animation-delay:.1s"></i><i style="height:50%;animation-delay:.2s"></i><i style="height:100%;animation-delay:.3s"></i><i style="height:60%;animation-delay:.4s"></i><i style="height:90%;animation-delay:.5s"></i><i style="height:40%;animation-delay:.6s"></i><i style="height:75%;animation-delay:.7s"></i><i style="height:35%;animation-delay:.8s"></i><i style="height:85%;animation-delay:.9s"></i><i style="height:55%;animation-delay:.2s"></i><i style="height:95%;animation-delay:.45s"></i><i style="height:40%;animation-delay:.65s"></i></div>
+            <div style="color:var(--dim);font-size:11px">Mom · 0:08 · “Reaching in five minutes”</div>
+          </div>
+        </div>
+        <div class="tabs"><div class="on"><svg class="i"><use href="#i-pin"/></svg>Location</div><div><svg class="i"><use href="#i-home"/></svg>Places</div><div><svg class="i"><use href="#i-hist"/></svg>History</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DAILY LIFE ============ -->
+<section id="life" style="background:linear-gradient(180deg,transparent,rgba(58,42,122,.12),transparent)">
+  <div class="wrap">
+    <div class="dive">
+      <div class="copy">
+        <div class="eyebrow rv" style="color:var(--sky)">Beyond safety</div>
+        <h2 class="rv d1">The whole day, <span class="grad">planned together.</span></h2>
+        <p class="lead rv d2">Abhaya is also the family’s daily organiser — shared, simple and built so nobody forgets what matters.</p>
+        <ul class="list" style="--c:var(--sky)">
+          <li class="rv"><svg class="i"><use href="#i-check"/></svg>To-dos, habits and reminders — assign to a family member, repeat daily or weekly.</li>
+          <li class="rv d1"><svg class="i"><use href="#i-check"/></svg>Pick “Alarm” and it rings full-screen on the lock screen, with Complete and Snooze.</li>
+          <li class="rv d2"><svg class="i"><use href="#i-check"/></svg>Neer: a water tracker that lives in your notification — one tap logs a glass.</li>
+          <li class="rv d3"><svg class="i"><use href="#i-check"/></svg>A shared calendar with festivals and ekadashi dates for your city.</li>
+        </ul>
+      </div>
+      <div class="vis rv d1" style="--c:var(--sky)"><div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div style="position:absolute;inset:50px 14px 14px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between"><div class="big" style="font-size:24px">Today</div><span style="color:var(--dim);font-size:11.5px;font-weight:600">3 of 5 done</span></div>
+          <div style="padding:6px 14px;border-radius:20px;background:var(--card)">
+            <div class="row" style="padding:8px 0"><span style="width:20px;height:20px;border-radius:7px;background:var(--mint);display:grid;place-items:center;color:#10241b;flex:none"><svg class="i" style="font-size:13px;stroke-width:3"><use href="#i-check"/></svg></span><b style="text-decoration:line-through;color:var(--dim)">Morning walk</b></div>
+            <div class="row" style="padding:8px 0"><span style="width:20px;height:20px;border-radius:7px;background:var(--mint);display:grid;place-items:center;color:#10241b;flex:none"><svg class="i" style="font-size:13px;stroke-width:3"><use href="#i-check"/></svg></span><b style="text-decoration:line-through;color:var(--dim)">Call Nani</b></div>
+            <div class="row" style="padding:8px 0"><span style="width:20px;height:20px;border-radius:7px;border:2px solid var(--v);flex:none"></span><b>Pay light bill</b><span style="margin-left:auto;background:var(--gold);color:#241a08;border-radius:8px;padding:2px 8px;font-size:10.5px;font-weight:800">6 pm</span></div>
+          </div>
+          <div style="padding:14px;border-radius:20px;background:#12202c;display:flex;align-items:center;gap:14px">
+            <svg viewBox="0 0 62 62" width="58" height="58"><circle cx="31" cy="31" r="25" fill="none" stroke="#25435a" stroke-width="8"/><circle cx="31" cy="31" r="25" fill="none" stroke="#6EC8FF" stroke-width="8" stroke-linecap="round" stroke-dasharray="98 157" transform="rotate(-90 31 31)"/><path d="M31 21c5 6 7 9 7 12a7 7 0 0 1-14 0c0-3 2-6 7-12z" fill="#6EC8FF"/></svg>
+            <div style="flex:1"><b style="font-size:14px">Neer</b><div style="color:#9fc3dd;font-size:11.5px;margin-bottom:6px">1,250 of 2,000 ml</div><div class="prog"><i style="width:62%"></i></div></div>
+          </div>
+          <div style="padding:14px;border-radius:20px;background:var(--card)">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px"><b style="font-size:13px">December</b><span style="color:var(--gold);font-size:11px;font-weight:700">🪔 Ekadashi · 23</span></div>
+            <div class="calg"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><b>15</b><b class="m">16</b><b>17</b><b>18</b><b class="g">19</b><b class="t">20</b><b>21</b><b>22</b><b class="g">23</b><b>24</b><b class="m">25</b><b>26</b><b>27</b><b>28</b></div>
+          </div>
+        </div><div class="tabs"><div><svg class="i"><use href="#i-pin"/></svg>Location</div><div><svg class="i"><use href="#i-home"/></svg>Places</div><div><svg class="i"><use href="#i-hist"/></svg>History</div><div class="on"><svg class="i"><use href="#i-users"/></svg>Circle</div></div></div></div></div>
+    </div>
+
+    <div style="text-align:center;margin-top:clamp(70px,9vw,110px)"><div class="eyebrow rv" style="justify-content:center">And there’s more</div>
+    <h2 class="rv d1" style="font-size:clamp(30px,4vw,48px)">Small things that<br>make a big difference</h2></div>
+    <div class="mini">
+      <div class="rv" style="--c:var(--gold)"><span class="ic"><svg class="i"><use href="#i-wallet"/></svg></span><span><h3>Kharcha</h3><p>Track family spending. Snap a bill and it’s read for you.</p></span></div>
+      <div class="rv d1" style="--c:var(--sky)"><span class="ic"><svg class="i"><use href="#i-grid"/></svg></span><span><h3>Timetable</h3><p>Photo of a class timetable becomes a schedule, with “what to pack” reminders.</p></span></div>
+      <div class="rv d2" style="--c:var(--mint)"><span class="ic"><svg class="i"><use href="#i-eye"/></svg></span><span><h3>App usage sharing</h3><p>Opt-in: let a parent see screen time and the current app.</p></span></div>
+      <div class="rv" style="--c:var(--v)"><span class="ic"><svg class="i"><use href="#i-send"/></svg></span><span><h3>Telegram assistant</h3><p>Ask “where’s everyone?” or add a to-do from chat.</p></span></div>
+      <div class="rv d1" style="--c:var(--coral)"><span class="ic"><svg class="i"><use href="#i-heart"/></svg></span><span><h3>Reactions</h3><p>Send a quick heart or “thinking of you” to someone in the circle.</p></span></div>
+      <div class="rv d2" style="--c:var(--gold)"><span class="ic"><svg class="i"><use href="#i-layers"/></svg></span><span><h3>Themes &amp; icons</h3><p>Pick your colour theme — the app icon matches your style.</p></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIVACY ============ -->
+<section id="privacy">
+  <div class="wrap">
+    <div class="eyebrow rv">Privacy first</div>
+    <h2 class="rv d1">Your circle. <span class="grad">Your control.</span></h2>
+    <p class="lead rv d2">Location is personal. Abhaya shares it only with the people you invite, and you can switch it off whenever you like.</p>
+    <div class="priv">
+      <div class="big-c rv"><h3>Safety without surveillance</h3><p>Only members of your circle see your location. No public profiles, no strangers, no map of you for the world to browse.</p>
+        <svg class="umb" viewBox="0 0 200 200"><path d="M22 100A78 78 0 0 1 178 100Q158 86 139 100Q119 86 100 100Q81 86 61 100Q42 86 22 100Z" fill="#c993dc"/><path d="M100 100V170" stroke="#c993dc" stroke-width="6" stroke-linecap="round"/></svg></div>
+      <div class="col">
+        <div class="rv"><svg class="i ic"><use href="#i-pause"/></svg><span><b>Pause sharing anytime</b><span>One switch stops your location for the circle.</span></span></div>
+        <div class="rv d1"><svg class="i ic"><use href="#i-lock"/></svg><span><b>Invite-only circles</b><span>People join with your private code or link.</span></span></div>
+        <div class="rv d2"><svg class="i ic"><use href="#i-eye"/></svg><span><b>You pick what’s shared</b><span>App usage is off unless you grant it, person by person.</span></span></div>
+        <div class="rv d3"><svg class="i ic"><use href="#i-trash"/></svg><span><b>Old trails don’t pile up</b><span>Location history is kept for 30 days, then cleaned up.</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div style="text-align:center"><div class="eyebrow rv" style="justify-content:center">Questions</div><h2 class="rv d1">Good to know</h2></div>
+    <div class="faq">
+      <details class="rv"><summary>What does “Abhaya” mean?</summary><p>अभय means “fearless” in Sanskrit and Hindi. The logo is an umbrella over a parent and child — a small promise that someone always has your back.</p></details>
+      <details class="rv"><summary>Which phones does it work on?</summary><p>Abhaya is an Android app, and there is also a web version you can open in a browser. For the most reliable background tracking, use the Android app.</p></details>
+      <details class="rv"><summary>Will it drain my battery?</summary><p>Abhaya uses a smart idle mode that slows down GPS when you’re not moving. It also asks you to set battery to “Unrestricted” so Android doesn’t stop it, and a setup check walks you through it.</p></details>
+      <details class="rv"><summary>Who can see my location?</summary><p>Only the members of the circle you belong to. You can pause sharing from the app whenever you want.</p></details>
+      <details class="rv"><summary>Do I need to be in the same city?</summary><p>No. Everyone in the circle sees each other wherever they are. Place alerts, SOS and reminders work across cities.</p></details>
+      <details class="rv"><summary>Is it on the Play Store?</summary><p>Not yet — we’re getting ready. For now you can download the Android app directly from this page.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GET ============ -->
+<section id="get" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta rv">
+      <svg class="umb"><use href="#logo"/></svg>
+      <h2>Be there, <span class="grad">always.</span></h2>
+      <p class="lead">Bring your family into one circle today. Setup takes about two minutes.</p>
+      <div class="ctas">
+        <a class="btn p" id="apk" href="#get"><svg class="i"><use href="#i-down"/></svg><span id="apkt">Download for Android</span></a>
+        <span class="btn g dis">Google Play · coming soon</span>
+      </div>
+      <p class="note" id="apkn">Android app · direct download. Allow “install unknown apps” if your phone asks.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row2">
+    <div><a class="brand" href="#top"><svg><use href="#logo"/></svg>Abhaya</a><p style="margin-top:12px;max-width:340px">Fearless, together. Family safety, live location and daily life in one private circle.</p></div>
+    <nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="#get">Download</a></nav>
+    <div>© <span id="yr">2026</span> Abhaya · Made in India 🇮🇳</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // header
+  var nav=document.getElementById('nav');
+  function onS(){nav.classList.toggle('stuck',window.scrollY>24)} onS(); addEventListener('scroll',onS,{passive:true});
+  var links=document.getElementById('links');
+  document.getElementById('menu').onclick=function(){links.classList.toggle('open')};
+  links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('open')});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  // safety: never leave content hidden
+  setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight*1.2)el.classList.add('in')})},1800);
+
+  // road draw on scroll
+  var fg=document.getElementById('roadfill'), road=document.getElementById('road');
+  if(fg&&fg.getTotalLength){
+    var L=fg.getTotalLength(); fg.style.strokeDasharray=L; fg.style.strokeDashoffset=L;
+    function rd(){var r=road.getBoundingClientRect(),h=innerHeight;var p=Math.min(1,Math.max(0,(h*.65-r.top)/r.height));fg.style.strokeDashoffset=L*(1-p)}
+    rd(); addEventListener('scroll',rd,{passive:true}); addEventListener('resize',rd);
+  }
+
+  // hero phone tilt
+  var st=document.getElementById('stage'),ph=document.getElementById('heroPhone');
+  if(matchMedia('(hover:hover) and (min-width:981px)').matches){
+    st.addEventListener('mousemove',function(e){var b=st.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;ph.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg)'});
+    st.addEventListener('mouseleave',function(){ph.style.transform=''});
+  }
+
+  // latest APK
+  var SB="https://otinjebvrzafsnyoioyy.supabase.co",KEY="sb_publishable_kKRcJ4OHQ3X4u4iCBcPPBQ_0TRNNEXC";
+  fetch(SB+"/rest/v1/app_releases?select=apk_path,version_name&order=version_code.desc&limit=1",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}})
+    .then(function(r){return r.json()}).then(function(rows){
+      if(rows&&rows[0]&&rows[0].apk_path){
+        document.getElementById('apk').href=SB+"/storage/v1/object/public/apk/"+rows[0].apk_path;
+        if(rows[0].version_name)document.getElementById('apkt').textContent="Download for Android · v"+rows[0].version_name;
+      }
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>
