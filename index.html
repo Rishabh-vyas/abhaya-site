@@ -552,6 +552,24 @@ html{scroll-behavior:auto}
 .links a:active,.links a:hover{background:color-mix(in srgb,var(--v,#c993dc) 18%,transparent)!important;color:var(--v)!important}
 header.nav .menu{border-color:color-mix(in srgb,var(--v) 60%,transparent)}
 }
+</style><style id="v12btn">
+.hb{position:relative;display:flex;align-items:center;gap:14px;text-decoration:none;overflow:hidden;font-family:var(--body);-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.hb:active{transform:scale(.97)}
+.hb1{padding:10px 22px 10px 10px;border-radius:999px;background:linear-gradient(135deg,var(--v),var(--v2));color:#1a0f22;box-shadow:0 14px 36px color-mix(in srgb,var(--v) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.12)}
+.hb1 .hi{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#1a0f22;color:var(--v);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.hb1 .hi svg{width:26px;height:26px;animation:hbd 1.8s ease-in-out infinite}
+.hb1 .ht{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.hb1 b{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.hb1 small{font-size:12.5px;font-weight:600;opacity:.72;margin-top:3px}
+.hb1:after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:hbs 4.5s ease-in-out infinite}
+.hb2{justify-content:space-between;padding:6px 8px 6px 26px;border-radius:999px;color:var(--tx);border:1.5px solid color-mix(in srgb,var(--v) 55%,transparent);background:color-mix(in srgb,var(--v) 8%,rgba(255,255,255,.03))}
+.hb2 b{font-size:17px;font-weight:700}
+.hb2 .ha{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--v) 22%,transparent);color:var(--v)}
+.hb2 .ha svg{animation:hbd 1.8s ease-in-out infinite}
+@keyframes hbd{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@keyframes hbs{0%,55%{left:-60%}100%{left:140%}}
+@media(max-width:900px){.ctas .hb{width:100%}.hb1{justify-content:flex-start}.hb1 .ht{flex:1;align-items:center}.hb1{padding-right:62px}}
+@media(prefers-reduced-motion:reduce){.hb *,.hb:after{animation:none!important}}
 </style></head>
 <body>
 
@@ -635,8 +653,8 @@ header.nav .menu{border-color:color-mix(in srgb,var(--v) 60%,transparent)}
       <div class="hi rv d1" lang="hi">अभय</div>
       <div class="sloka rv d2" lang="sa"><i></i>मामेकं शरणं व्रज<i></i></div>
       <div class="ctas rv d3">
-        <a class="btn p lg" href="#get"><svg class="i"><use href="#i-down"/></svg>Download for Android</a>
-        <a class="btn g" href="#features">Explore features</a>
+        <a class="hb hb1" href="#get"><span class="hi"><svg class="i"><use href="#i-down"/></svg></span><span class="ht"><b>Download for Android</b><small>Free &middot; Private &middot; No ads</small></span></a>
+        <a class="hb hb2" href="#features"><span class="ht"><b>Explore features</b></span><span class="ha"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
       </div>
     </div>
 
