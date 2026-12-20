@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='46' fill='%23251a2e'/%3E%3Cpath d='M22 100A78 78 0 0 1 178 100Q158 86 139 100Q119 86 100 100Q81 86 61 100Q42 86 22 100Z' fill='%23c993dc'/%3E%3Ccircle cx='80' cy='128' r='10' fill='%23e8f3ff'/%3E%3Crect x='70' y='139' width='20' height='36' rx='10' fill='%23e8f3ff'/%3E%3Ccircle cx='112' cy='144' r='8' fill='%23f6c75c'/%3E%3Crect x='104' y='153' width='16' height='22' rx='8' fill='%23f6c75c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400..700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400..700&family=Patrick+Hand&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0f0c16; --bg2:#140f1c; --card:#1a1524; --card2:#221b2e; --line:rgba(255,255,255,.08);
@@ -373,6 +373,88 @@ footer{padding-bottom:96px}
   .dock.open{box-shadow:0 14px 44px rgba(0,0,0,.7)}
 }
 
+/* ===== v4: aurora + acrylic glass, Hindi name, notes ===== */
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;width:70vw;height:62vh;border-radius:50%;filter:blur(90px);mix-blend-mode:screen;animation:aur 24s ease-in-out infinite alternate}
+.aurora i:nth-child(1){left:-18vw;top:-12vh;background:radial-gradient(closest-side,var(--v),transparent);opacity:.34}
+.aurora i:nth-child(2){right:-22vw;top:18vh;background:radial-gradient(closest-side,var(--sky),transparent);opacity:.2;animation-duration:30s;animation-direction:alternate-reverse}
+.aurora i:nth-child(3){left:8vw;bottom:-28vh;background:radial-gradient(closest-side,var(--gold),transparent);opacity:.14;animation-duration:36s}
+.aurora:after{content:"";position:absolute;inset:-25% -15% auto;height:75%;background:repeating-linear-gradient(105deg,transparent 0 7%,color-mix(in srgb,var(--v) 16%,transparent) 11%,transparent 17%);filter:blur(28px);opacity:.55;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);animation:beam 18s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate(9vw,7vh) rotate(24deg) scale(1.16)}}
+@keyframes beam{to{transform:translateX(9%)}}
+main,footer{position:relative;z-index:1}
+.blob{display:none}
+@media(prefers-reduced-motion:reduce){.aurora i,.aurora:after{animation:none}}
+
+/* acrylic glass */
+.tile,.tl li,.facts>div,.pill,.ncard,details,.mini div,.stop .card,.tlabel{
+  background:linear-gradient(140deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+  border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 18px 44px rgba(0,0,0,.30)}
+.tl li:hover,.tile:hover,details[open]{background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.05))}
+.tlabel{padding:7px 14px;border-radius:99px}
+.cta{background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--v2) 55%,#1a1030),#1d1230 58%,#120c1c);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 40px 100px rgba(0,0,0,.45)}
+
+/* Hindi name + shloka */
+.hi{font-family:'Tiro Devanagari Hindi','Noto Serif Devanagari','Mukta',serif;font-size:clamp(100px,12.5vw,184px);line-height:1.12;font-weight:400;margin:-4px 0 0;padding-top:.04em;background:linear-gradient(100deg,var(--v),#fff 46%,var(--gold));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 44px color-mix(in srgb,var(--v) 50%,transparent));animation:shine 8s ease-in-out infinite alternate}
+.sloka{display:flex;align-items:center;gap:14px;font:400 clamp(24px,2.6vw,34px)/1.3 'Tiro Devanagari Hindi','Noto Serif Devanagari',serif;color:var(--gold);margin:6px 0 18px}
+.sloka i{height:1.5px;flex:0 0 44px;background:linear-gradient(90deg,transparent,var(--gold))}.sloka i:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.hero h1{font-size:clamp(34px,4.4vw,60px);margin:0}
+.hero .tagline{font-family:var(--body);font-size:17px;color:var(--dim);margin:8px 0 6px}
+.hero{padding-top:128px}
+
+/* notification cards (moved off the phone) */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:30px;max-width:640px}
+.ncard{position:static!important;animation:none;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:13.5px;line-height:1.3}
+.ncard b{display:block;font-size:14px}
+.ncard .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
+.stage{min-height:780px}
+
+/* bigger download buttons */
+.btn.lg{padding:18px 32px;font-size:18px;border-radius:20px;box-shadow:0 14px 44px color-mix(in srgb,var(--v) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.lg svg{font-size:22px}
+.cta .btn.lg{font-size:20px;padding:20px 38px}
+
+/* ===== mobile: roomy, centred hero, road rail on the left ===== */
+@media(max-width:900px){
+  .tspine{display:block;left:17px;margin-left:0;width:10px;top:34px;bottom:34px}
+  .tspine b{width:18px;height:18px;margin:-6px 0 0 -9px}
+  .tstop{padding:26px 0 30px 58px;gap:20px}
+  .tnode{position:absolute;left:0;top:30px;margin:0;width:44px;height:44px;font-size:19px;justify-self:auto}
+  .tstop .tphone,.tstop.flip .tphone{justify-self:center}
+}
+@media(max-width:560px){
+  .hero{padding-top:96px;padding-bottom:30px}
+  .hero .grid>div:first-child{text-align:center}
+  .hero .eyebrow{justify-content:center;font-size:11.5px;letter-spacing:.1em}
+  .hi{font-size:clamp(96px,30vw,128px)}
+  .sloka{justify-content:center;font-size:24px;margin-bottom:12px}
+  .sloka i{flex-basis:26px}
+  .hero h1{font-size:36px}
+  .hero .lead{font-size:16.5px;margin-inline:auto}
+  .ctas{justify-content:center;flex-direction:column;align-items:stretch;gap:12px;margin-top:26px}
+  .ctas .btn{justify-content:center}
+  .pills{justify-content:center;gap:8px;margin-top:22px}.pill{padding:7px 12px;font-size:13px}
+  .notes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:24px -4vw 0;padding:4px 4vw 10px;-ms-overflow-style:none;scrollbar-width:none;text-align:left}
+  .notes::-webkit-scrollbar{display:none}
+  .ncard{flex:0 0 78%;scroll-snap-align:center}
+  .stage{min-height:600px;margin-top:0}
+  #heroPhone{--s:.72}.phone{--s:.62}
+  .facts{gap:10px}.facts>div{padding:18px 16px}
+  h2{font-size:clamp(32px,9vw,40px)}
+  .lead{font-size:16.5px}
+  .tl li{font-size:14.5px}
+  .th{font-size:28px}
+  .cta{padding:44px 20px;border-radius:32px}
+  .cta .btn.lg{width:100%;justify-content:center;padding:18px 20px;font-size:18px}
+  .cta .ctas{align-items:stretch}
+}
+.hero .grid>*{min-width:0}
+.notes{max-width:100%}
+@media(max-width:560px){.notes{max-width:none}}
+@media(max-width:560px){.hero .tagline{justify-content:center}}
+
 </style>
 </head>
 <body>
@@ -431,6 +513,7 @@ footer{padding-bottom:96px}
 </defs>
 </svg>
 
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="prog"></div>
 <div class="dock" id="dock" role="group" aria-label="Colour theme"><span class="dl">Theme</span><button class="dt on" data-t="mix" title="Mix — each screen its own colour" aria-label="Mix" style="background:conic-gradient(#c993dc,#ff9fbf,#7cc4f5,#7fdcb0,#ffc069,#9db4ff,#c993dc)"></button><button class="dt" data-t="violet" title="Violet" aria-label="Violet" style="background:#c993dc"></button><button class="dt" data-t="rose" title="Rose" aria-label="Rose" style="background:#ff9fbf"></button><button class="dt" data-t="ocean" title="Ocean" aria-label="Ocean" style="background:#7cc4f5"></button><button class="dt" data-t="mint" title="Mint" aria-label="Mint" style="background:#7fdcb0"></button><button class="dt" data-t="sunset" title="Sunset" aria-label="Sunset" style="background:#ffc069"></button><button class="dt" data-t="night" title="Night" aria-label="Night" style="background:#9db4ff"></button></div>
 <!-- ============ HEADER ============ -->
@@ -454,11 +537,13 @@ footer{padding-bottom:96px}
   <div class="wrap grid">
     <div>
       <div class="eyebrow rv">Family safety · live location · daily life</div>
-      <h1 class="rv d1">Fearless,<br><span class="grad">together.</span></h1>
-      <div class="tagline rv d2"><svg class="i" style="font-size:28px"><use href="#i-heart"/></svg>अभय — an umbrella over the people you love</div>
+      <div class="hi rv d1" lang="hi">अभय</div>
+      <div class="sloka rv d2" lang="sa"><i></i>मामेकं शरणं व्रज<i></i></div>
+      <h1 class="rv d2">Fearless, <span class="grad">together.</span></h1>
+      <div class="tagline rv d3">An umbrella over the people you love</div>
       <p class="lead rv d2">Abhaya keeps your family one tap away. See everyone live on a map, get alerted when they reach home, raise an SOS in a second — and plan the whole day together, from the same private circle.</p>
       <div class="ctas rv d3">
-        <a class="btn p" href="#get"><svg class="i"><use href="#i-down"/></svg>Download for Android</a>
+        <a class="btn p lg" href="#get"><svg class="i"><use href="#i-down"/></svg>Download for Android</a>
         <a class="btn g" href="#features">Explore features</a>
       </div>
       <div class="pills rv d3">
@@ -467,14 +552,15 @@ footer{padding-bottom:96px}
         <span class="pill"><svg class="i"><use href="#i-shield"/></svg>Private circle</span>
         <span class="pill"><svg class="i"><use href="#i-bolt"/></svg>Works in background</span>
       </div>
+      <div class="notes rv d3"><div class="ncard"><span class="ic" style="background:rgba(111,227,181,.16);color:var(--mint)">🏠</span><div><b>Mom reached Home</b>Just now · battery 82%</div></div><div class="ncard"><span class="ic" style="background:rgba(255,107,107,.16);color:var(--coral)"><svg class="i"><use href="#i-sos"/></svg></span><div><b>SOS · one tap</b>Everyone is alerted</div></div><div class="ncard"><span class="ic" style="background:rgba(246,199,92,.16);color:var(--gold)"><svg class="i"><use href="#i-walk"/></svg></span><div><b>Safe Walk on</b>Arrive by 7:30 pm</div></div></div>
     </div>
 
     <div class="stage" id="stage">
       <div class="halo"></div><div class="halo h2"></div>
       <div class="phone" id="heroPhone"><iframe class="appf" data-th="violet" title="Abhaya app preview" src="app/index.html?demo=1&amp;go=/map&amp;theme=violet"></iframe></div>
-      <div class="float f1"><span class="ic" style="background:rgba(111,227,181,.16);color:var(--mint)">🏠</span><div><b>Mom reached Home</b>Just now · battery 82%</div></div>
-      <div class="float f2"><span class="ic" style="background:rgba(255,107,107,.16);color:var(--coral)"><svg class="i"><use href="#i-sos"/></svg></span><div><b>SOS · one tap</b>Everyone is alerted</div></div>
-      <div class="float f3"><span class="ic" style="background:rgba(246,199,92,.16);color:var(--gold)"><svg class="i"><use href="#i-walk"/></svg></span><div><b>Safe Walk on</b>Arrive by 7:30 pm</div></div>
+      
+      
+      
     </div>
   </div>
 </section>
@@ -661,7 +747,7 @@ footer{padding-bottom:96px}
       <h2>Be there, <span class="grad">always.</span></h2>
       <p class="lead">Bring your family into one circle today. Setup takes about two minutes.</p>
       <div class="ctas">
-        <a class="btn p" id="apk" href="#get"><svg class="i"><use href="#i-down"/></svg><span id="apkt">Download for Android</span></a>
+        <a class="btn p lg" id="apk" href="#get"><svg class="i"><use href="#i-down"/></svg><span id="apkt">Download for Android</span></a>
         <span class="btn g dis">Google Play · coming soon</span>
       </div>
       <p class="note" id="apkn">Android app · direct download. Allow “install unknown apps” if your phone asks.</p>
@@ -708,7 +794,6 @@ footer{padding-bottom:96px}
     .then(function(r){return r.json()}).then(function(rows){
       if(rows&&rows[0]&&rows[0].apk_path){
         document.getElementById('apk').href=SB+"/storage/v1/object/public/apk/"+rows[0].apk_path;
-        if(rows[0].version_name)document.getElementById('apkt').textContent="Download for Android · v"+rows[0].version_name;
       }
     }).catch(function(){});
 })();
