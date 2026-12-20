@@ -525,6 +525,41 @@ main,footer{position:relative;z-index:1}
   .btn.xl{width:100%;justify-content:center;padding:22px 18px;font-size:20px}
 }
 
+/* ===== v8: screenshots + live hero animation ===== */
+img.appf{display:block;object-fit:cover;background:#1c1b22;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.tap{display:none!important}
+#heroPhone{position:relative;z-index:3}
+.stage>.fx{position:absolute;inset:0;pointer-events:none;z-index:1;display:grid;place-items:center}
+.radar{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;border:2px solid var(--v);opacity:0;animation:radar 5.4s cubic-bezier(.2,.6,.3,1) infinite}
+.radar.r2{animation-delay:1.8s}.radar.r3{animation-delay:3.6s}
+@keyframes radar{0%{transform:scale(.55);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+.orb{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 46s linear infinite}
+.oc{position:absolute;left:0;top:0;transform:rotate(var(--a)) translateX(var(--r,285px))}
+.ocu{animation:cs 46s linear infinite;display:block}
+@keyframes cs{from{transform:rotate(calc(var(--a)*-1))}to{transform:rotate(calc(var(--a)*-1 - 360deg))}}
+.chip{display:flex;align-items:center;gap:8px;white-space:nowrap;transform:translate(-50%,-50%);padding:9px 14px;border-radius:99px;font:600 13px/1 Inter,system-ui,sans-serif;color:#fff;background:color-mix(in srgb,var(--vd) 55%,rgba(20,16,28,.55));border:1px solid color-mix(in srgb,var(--v) 40%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 24px color-mix(in srgb,var(--v) 20%,transparent)}
+.chip em{font-style:normal;font-size:16px}
+.dot{position:absolute;bottom:-10px;width:var(--z,6px);height:var(--z,6px);border-radius:50%;background:var(--v);opacity:0;box-shadow:0 0 12px var(--v);animation:rise var(--d,12s) linear var(--w,0s) infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}85%{opacity:.6}100%{transform:translate(var(--x,30px),-860px);opacity:0}}
+/* live pulses over the screenshot (positions follow the screenshot) */
+.pz{position:absolute;z-index:6;pointer-events:none;width:calc(86px*var(--s));height:calc(86px*var(--s));margin:calc(-43px*var(--s)) 0 0 calc(-43px*var(--s));border-radius:50%;border:2px solid var(--pc,var(--v));opacity:0;animation:pz 2.6s ease-out infinite}
+.pz.b{animation-delay:1.3s}
+.pz.sos{--pc:#ff4d6d}
+@keyframes pz{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.mv{position:absolute;z-index:6;pointer-events:none;width:calc(10px*var(--s));height:calc(10px*var(--s));margin:calc(-5px*var(--s)) 0 0 calc(-5px*var(--s));border-radius:50%;background:#fff;box-shadow:0 0 0 calc(4px*var(--s)) color-mix(in srgb,var(--v) 55%,transparent),0 0 14px var(--v);animation:mv 9s ease-in-out infinite alternate}
+@keyframes mv{0%{left:calc(390px*var(--s)*.08 + 9px);top:calc((26px + 801px*.80)*var(--s) + 9px)}35%{left:calc(390px*var(--s)*.28 + 9px);top:calc((26px + 801px*.70)*var(--s) + 9px)}70%{left:calc(390px*var(--s)*.40 + 9px);top:calc((26px + 801px*.64)*var(--s) + 9px)}100%{left:calc(390px*var(--s)*.46 + 9px);top:calc((26px + 801px*.55)*var(--s) + 9px)}}
+.hbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse at 70% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 70% 45%,#000 20%,transparent 75%)}
+.hbg .gl{stroke:color-mix(in srgb,var(--v) 22%,transparent);stroke-width:1;fill:none}
+.hbg .rt{stroke:var(--v);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:6 14;animation:dash 14s linear infinite}
+.hbg .rt2{stroke:var(--v);stroke-width:2;fill:none;opacity:.5;stroke-dasharray:3 12;animation:dash 22s linear infinite reverse}
+@keyframes dash{to{stroke-dashoffset:-400}}
+.hbg .pn{fill:var(--v)}.hbg .pr{fill:none;stroke:var(--v);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pn 3s ease-out infinite}
+@keyframes pn{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.hbg text{fill:#fff;font:600 13px Inter,system-ui,sans-serif;opacity:.7}
+.hero .grid{position:relative;z-index:2}
+@media(max-width:700px){.orb{display:none}.radar{width:300px;height:300px;margin:-150px 0 0 -150px}.hbg{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.radar,.orb,.ocu,.dot,.pz,.mv,.hbg .rt,.hbg .rt2,.hbg .pr{animation:none}}
+
 </style>
 </head>
 <body>
@@ -603,7 +638,7 @@ main,footer{position:relative;z-index:1}
 <main id="top">
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="blob b1"></div><div class="blob b2"></div>
+  <svg class="hbg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="gl"><path d="M0 0V900"/><path d="M90 0V900"/><path d="M180 0V900"/><path d="M270 0V900"/><path d="M360 0V900"/><path d="M450 0V900"/><path d="M540 0V900"/><path d="M630 0V900"/><path d="M720 0V900"/><path d="M810 0V900"/><path d="M900 0V900"/><path d="M990 0V900"/><path d="M1080 0V900"/><path d="M1170 0V900"/><path d="M1260 0V900"/><path d="M1350 0V900"/><path d="M0 0H1440"/><path d="M0 90H1440"/><path d="M0 180H1440"/><path d="M0 270H1440"/><path d="M0 360H1440"/><path d="M0 450H1440"/><path d="M0 540H1440"/><path d="M0 630H1440"/><path d="M0 720H1440"/><path d="M0 810H1440"/></g><path class="rt" d="M860 780C960 700 980 560 1090 520S1250 540 1290 420 1180 250 1060 230 900 250 820 180"/><path class="rt2" d="M700 640C800 600 860 700 980 660S1180 700 1360 600"/><g><circle class="pn" cx="1090" cy="520" r="7"/><circle class="pr" cx="1090" cy="520" r="9"/><text x="1104" y="504">Home</text><circle class="pn" cx="1060" cy="230" r="7"/><circle class="pr" cx="1060" cy="230" r="9" style="animation-delay:1s"/><text x="1074" y="214">School</text><circle class="pn" cx="860" cy="780" r="7"/><circle class="pr" cx="860" cy="780" r="9" style="animation-delay:2s"/><text x="874" y="764">Office</text></g><circle r="6" fill="#fff"><animateMotion dur="14s" repeatCount="indefinite" path="M860 780C960 700 980 560 1090 520S1250 540 1290 420 1180 250 1060 230 900 250 820 180"/></circle></svg><div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap grid">
     <div>
       <div class="hi rv d1" lang="hi">अभय</div>
@@ -615,8 +650,8 @@ main,footer{position:relative;z-index:1}
     </div>
 
     <div class="stage" id="stage">
-      <div class="halo"></div><div class="halo h2"></div>
-      <div class="phone" id="heroPhone"><iframe class="appf" data-th="violet" title="Abhaya app preview" src="app/index.html?demo=1&amp;go=/map&amp;theme=violet"></iframe></div>
+      <div class="halo"></div><div class="halo h2"></div><div class="fx" aria-hidden="true"><span class="radar"></span><span class="radar r2"></span><span class="radar r3"></span><div class="orb"><div class="oc" style="--a:0deg;--r:300px"><span class="ocu" style="--a:0deg"><span class="chip"><em>📍</em>Live map</span></span></div><div class="oc" style="--a:36deg;--r:340px"><span class="ocu" style="--a:36deg"><span class="chip"><em>🆘</em>1-tap SOS</span></span></div><div class="oc" style="--a:72deg;--r:300px"><span class="ocu" style="--a:72deg"><span class="chip"><em>🏠</em>Arrival alerts</span></span></div><div class="oc" style="--a:108deg;--r:340px"><span class="ocu" style="--a:108deg"><span class="chip"><em>💧</em>Neer</span></span></div><div class="oc" style="--a:144deg;--r:300px"><span class="ocu" style="--a:144deg"><span class="chip"><em>🔋</em>Battery</span></span></div><div class="oc" style="--a:180deg;--r:340px"><span class="ocu" style="--a:180deg"><span class="chip"><em>🛡️</em>Geofence</span></span></div><div class="oc" style="--a:216deg;--r:300px"><span class="ocu" style="--a:216deg"><span class="chip"><em>🚶</em>Safe Walk</span></span></div><div class="oc" style="--a:252deg;--r:340px"><span class="ocu" style="--a:252deg"><span class="chip"><em>💸</em>Kharcha</span></span></div><div class="oc" style="--a:288deg;--r:300px"><span class="ocu" style="--a:288deg"><span class="chip"><em>📅</em>Calendar</span></span></div><div class="oc" style="--a:324deg;--r:340px"><span class="ocu" style="--a:324deg"><span class="chip"><em>✅</em>To-do</span></span></div></div><i class="dot" style="left:32%;--d:17s;--w:-2s;--x:-13px;--z:8px"></i><i class="dot" style="left:82%;--d:10s;--w:-9s;--x:-59px;--z:8px"></i><i class="dot" style="left:35%;--d:17s;--w:-3s;--x:-36px;--z:8px"></i><i class="dot" style="left:71%;--d:17s;--w:-7s;--x:-10px;--z:5px"></i><i class="dot" style="left:31%;--d:11s;--w:-13s;--x:58px;--z:8px"></i><i class="dot" style="left:96%;--d:9s;--w:-10s;--x:39px;--z:4px"></i><i class="dot" style="left:22%;--d:9s;--w:-4s;--x:39px;--z:4px"></i><i class="dot" style="left:36%;--d:16s;--w:-9s;--x:32px;--z:8px"></i><i class="dot" style="left:93%;--d:15s;--w:-6s;--x:33px;--z:8px"></i><i class="dot" style="left:19%;--d:14s;--w:-1s;--x:-56px;--z:5px"></i><i class="dot" style="left:65%;--d:12s;--w:-4s;--x:26px;--z:8px"></i><i class="dot" style="left:82%;--d:13s;--w:-6s;--x:4px;--z:8px"></i><i class="dot" style="left:75%;--d:14s;--w:-8s;--x:14px;--z:8px"></i><i class="dot" style="left:76%;--d:12s;--w:-14s;--x:-17px;--z:4px"></i><i class="dot" style="left:37%;--d:11s;--w:-11s;--x:50px;--z:6px"></i><i class="dot" style="left:71%;--d:10s;--w:-11s;--x:23px;--z:5px"></i><i class="dot" style="left:83%;--d:13s;--w:-4s;--x:-45px;--z:4px"></i><i class="dot" style="left:63%;--d:16s;--w:-1s;--x:-16px;--z:4px"></i></div>
+      <div class="phone" id="heroPhone"><img class="appf" data-th="violet" data-r="map" alt="Abhaya app preview" width="390" height="801" decoding="async" fetchpriority="high" src="shot-map-violet.webp"><i class="pz" style="left:calc(390px*var(--s)*.50 + 9px);top:calc((26px + 801px*.52)*var(--s) + 9px)"></i><i class="pz b" style="left:calc(390px*var(--s)*.50 + 9px);top:calc((26px + 801px*.52)*var(--s) + 9px)"></i><i class="pz" style="left:calc(390px*var(--s)*.366 + 9px);top:calc((26px + 801px*.275)*var(--s) + 9px)"></i><i class="pz b" style="left:calc(390px*var(--s)*.17 + 9px);top:calc((26px + 801px*.38)*var(--s) + 9px)"></i><i class="pz sos" style="left:calc(390px*var(--s)*.097 + 9px);top:calc((26px + 801px*.88)*var(--s) + 9px)"></i><i class="pz sos b" style="left:calc(390px*var(--s)*.097 + 9px);top:calc((26px + 801px*.88)*var(--s) + 9px)"></i><i class="mv"></i></div>
       
       
       
@@ -693,59 +728,59 @@ main,footer{position:relative;z-index:1}
 <!-- ============ APP TOUR (roadmap) ============ -->
 <section id="tour" class="toursec">
   <div class="wrap">
-    <div style="text-align:center"><div class="eyebrow rv" style="justify-content:center">The real app · live</div>
+    <div style="text-align:center"><div class="eyebrow rv" style="justify-content:center">The real app · screen by screen</div>
     <h2 class="rv d1">Every screen,<br><span class="grad">explained.</span></h2>
-    <p class="lead rv d2" style="margin-inline:auto">Follow the road. Each stop is the actual Abhaya app running with sample family data — scroll and tap inside the phones, and pick your colour from the dock below.</p></div>
+    <p class="lead rv d2" style="margin-inline:auto">Follow the road. Follow the road. Each stop is a real Abhaya screen with sample family data — and you can pick your colour from the dock below.</p></div>
     <div class="tour" id="tour-road"><div class="tspine" id="tspine"><i></i><b></b></div>
     <div class="tstop" data-th="violet" style="--c:#c993dc">
       <div class="tnode"><span>1</span></div>
       <div class="tcopy"><div class="eyebrow rv">Live location</div><h3 class="th rv d1">Know they’re okay — <span class="grad">at a glance.</span></h3><ul class="tl"><li class="rv d0"><svg class="i"><use href="#i-check"/></svg><span>Smooth, real-time markers with battery, speed and how long someone has been there.</span></li><li class="rv d1"><svg class="i"><use href="#i-check"/></svg><span>Walking or cycling label, plus a driving report with hard-brake and speed stats.</span></li><li class="rv d2"><svg class="i"><use href="#i-check"/></svg><span>Tap “Distance” for the exact road route and kilometres to anyone.</span></li></ul></div>
-      <div class="tphone rv zl"><div class="phone"><iframe class="appf" data-th="violet" title="Live map screen" loading="lazy" src="app/index.html?demo=1&amp;go=/map&amp;theme=violet"></iframe><span class="tap">Tap to try</span></div><div class="tlabel"><i></i>Live map</div></div>
+      <div class="tphone rv zl"><div class="phone"><img class="appf" data-th="violet" data-r="map" alt="Live map screen" width="390" height="801" decoding="async" loading="lazy" src="shot-map-violet.webp"></div><div class="tlabel"><i></i>Live map</div></div>
     </div>
     <div class="tstop flip" data-th="rose" style="--c:#ff9fbf">
       <div class="tnode"><span>2</span></div>
       <div class="tcopy"><div class="eyebrow rv">SOS &amp; alerts</div><h3 class="th rv d1">Help, in <span class="grad">one second.</span></h3><ul class="tl"><li class="rv d0"><svg class="i"><use href="#i-check"/></svg><span>Press SOS and every member is alerted with your live location. The phone torch blinks the SOS pattern.</span></li><li class="rv d1"><svg class="i"><use href="#i-check"/></svg><span>Crash detection gives you 30 seconds to say “I’m OK” before an SOS goes out.</span></li><li class="rv d2"><svg class="i"><use href="#i-check"/></svg><span>Find my phone rings a family member’s phone at full volume, even on silent.</span></li><li class="rv d3"><svg class="i"><use href="#i-check"/></svg><span>Low battery and “no update for a while” alerts land here too.</span></li></ul></div>
-      <div class="tphone rv zr"><div class="phone"><iframe class="appf" data-th="rose" title="Notifications screen" loading="lazy" src="app/index.html?demo=1&amp;go=/alerts&amp;theme=rose"></iframe><span class="tap">Tap to try</span></div><div class="tlabel"><i></i>Notifications</div></div>
+      <div class="tphone rv zr"><div class="phone"><img class="appf" data-th="rose" data-r="alerts" alt="Notifications screen" width="390" height="801" decoding="async" loading="lazy" src="shot-alerts-rose.webp"></div><div class="tlabel"><i></i>Notifications</div></div>
     </div>
     <div class="tstop" data-th="mint" style="--c:#7fdcb0">
       <div class="tnode"><span>3</span></div>
       <div class="tcopy"><div class="eyebrow rv">Places &amp; alerts</div><h3 class="th rv d1">“Reached home” — <span class="grad">without asking.</span></h3><ul class="tl"><li class="rv d0"><svg class="i"><use href="#i-check"/></svg><span>Draw a circle from 50 m to 2 km around any place, with its own icon and name.</span></li><li class="rv d1"><svg class="i"><use href="#i-check"/></svg><span>Choose enter, leave or both, and which family members it applies to.</span></li><li class="rv d2"><svg class="i"><use href="#i-check"/></svg><span>Three sensitivity levels, so a quick drive-by doesn’t trigger a false alert.</span></li></ul></div>
-      <div class="tphone rv zl"><div class="phone"><iframe class="appf" data-th="mint" title="Places screen" loading="lazy" src="app/index.html?demo=1&amp;go=/places&amp;theme=mint"></iframe><span class="tap">Tap to try</span></div><div class="tlabel"><i></i>Places</div></div>
+      <div class="tphone rv zl"><div class="phone"><img class="appf" data-th="mint" data-r="places" alt="Places screen" width="390" height="801" decoding="async" loading="lazy" src="shot-places-mint.webp"></div><div class="tlabel"><i></i>Places</div></div>
     </div>
     <div class="tstop flip" data-th="ocean" style="--c:#7cc4f5">
       <div class="tnode"><span>4</span></div>
       <div class="tcopy"><div class="eyebrow rv">History</div><h3 class="th rv d1">Every trip, <span class="grad">replayed.</span></h3><ul class="tl"><li class="rv d0"><svg class="i"><use href="#i-check"/></svg><span>The last 30 days of movement, day by day, for every member.</span></li><li class="rv d1"><svg class="i"><use href="#i-check"/></svg><span>Stops are marked on the trail, with distance, moving time and top speed.</span></li><li class="rv d2"><svg class="i"><use href="#i-check"/></svg><span>A driving report with hard-brake and over-speed counts.</span></li></ul></div>
-      <div class="tphone rv zr"><div class="phone"><iframe class="appf" data-th="ocean" title="History screen" loading="lazy" src="app/index.html?demo=1&amp;go=/history&amp;theme=ocean"></iframe><span class="tap">Tap to try</span></div><div class="tlabel"><i></i>History</div></div>
+      <div class="tphone rv zr"><div class="phone"><img class="appf" data-th="ocean" data-r="history" alt="History screen" width="390" height="801" decoding="async" loading="lazy" src="shot-history-ocean.webp"></div><div class="tlabel"><i></i>History</div></div>
     </div>
     <div class="tstop" data-th="sunset" style="--c:#ffc069">
       <div class="tnode"><span>5</span></div>
       <div class="tcopy"><div class="eyebrow rv">Your circle</div><h3 class="th rv d1">One private circle, <span class="grad">always in reach.</span></h3><ul class="tl"><li class="rv d0"><svg class="i"><use href="#i-check"/></svg><span>Share a 6-letter code or a link on WhatsApp. Anyone who joins appears on the map straight away.</span></li><li class="rv d1"><svg class="i"><use href="#i-check"/></svg><span>Safe Walk: start a timer, and if you’re late the circle is told automatically.</span></li><li class="rv d2"><svg class="i"><use href="#i-check"/></svg><span>Walkie-talkie voice notes, plus voice and video calls inside the circle.</span></li></ul></div>
-      <div class="tphone rv zl"><div class="phone"><iframe class="appf" data-th="sunset" title="Circle screen" loading="lazy" src="app/index.html?demo=1&amp;go=/circle&amp;theme=sunset"></iframe><span class="tap">Tap to try</span></div><div class="tlabel"><i></i>Circle</div></div>
+      <div class="tphone rv zl"><div class="phone"><img class="appf" data-th="sunset" data-r="circle" alt="Circle screen" width="390" height="801" decoding="async" loading="lazy" src="shot-circle-sunset.webp"></div><div class="tlabel"><i></i>Circle</div></div>
     </div>
     <div class="tstop flip" data-th="night" style="--c:#9db4ff">
       <div class="tnode"><span>6</span></div>
       <div class="tcopy"><div class="eyebrow rv">Neer · water</div><h3 class="th rv d1">Stay hydrated, <span class="grad">together.</span></h3><ul class="tl"><li class="rv d0"><svg class="i"><use href="#i-check"/></svg><span>A water tracker that lives in your notification — tap +150, +250 or +500 ml.</span></li><li class="rv d1"><svg class="i"><use href="#i-check"/></svg><span>See how the family is doing today, and set a goal and reminders for yourself.</span></li></ul></div>
-      <div class="tphone rv zr"><div class="phone"><iframe class="appf" data-th="night" title="Neer screen" loading="lazy" src="app/index.html?demo=1&amp;go=/neer&amp;theme=night"></iframe><span class="tap">Tap to try</span></div><div class="tlabel"><i></i>Neer</div></div>
+      <div class="tphone rv zr"><div class="phone"><img class="appf" data-th="night" data-r="neer" alt="Neer screen" width="390" height="801" decoding="async" loading="lazy" src="shot-neer-night.webp"></div><div class="tlabel"><i></i>Neer</div></div>
     </div>
     <div class="tstop" data-th="violet" style="--c:#c993dc">
       <div class="tnode"><span>7</span></div>
       <div class="tcopy"><div class="eyebrow rv">Calendar</div><h3 class="th rv d1">Plans, birthdays and <span class="grad">festivals.</span></h3><ul class="tl"><li class="rv d0"><svg class="i"><use href="#i-check"/></svg><span>Shared family events everybody can see and add to.</span></li><li class="rv d1"><svg class="i"><use href="#i-check"/></svg><span>An ISKCON / Vaishnava calendar for 186 Indian cities, with ekadashi and festival dates.</span></li></ul></div>
-      <div class="tphone rv zl"><div class="phone"><iframe class="appf" data-th="violet" title="Calendar screen" loading="lazy" src="app/index.html?demo=1&amp;go=/calendar&amp;theme=violet"></iframe><span class="tap">Tap to try</span></div><div class="tlabel"><i></i>Calendar</div></div>
+      <div class="tphone rv zl"><div class="phone"><img class="appf" data-th="violet" data-r="calendar" alt="Calendar screen" width="390" height="801" decoding="async" loading="lazy" src="shot-calendar-violet.webp"></div><div class="tlabel"><i></i>Calendar</div></div>
     </div>
     <div class="tstop flip" data-th="rose" style="--c:#ff9fbf">
       <div class="tnode"><span>8</span></div>
       <div class="tcopy"><div class="eyebrow rv">Kharcha</div><h3 class="th rv d1">Family spending, <span class="grad">in one place.</span></h3><ul class="tl"><li class="rv d0"><svg class="i"><use href="#i-check"/></svg><span>Add daily expenses in a couple of taps and see where the month went.</span></li><li class="rv d1"><svg class="i"><use href="#i-check"/></svg><span>Snap a bill and it’s read for you.</span></li></ul></div>
-      <div class="tphone rv zr"><div class="phone"><iframe class="appf" data-th="rose" title="Kharcha screen" loading="lazy" src="app/index.html?demo=1&amp;go=/kharcha&amp;theme=rose"></iframe><span class="tap">Tap to try</span></div><div class="tlabel"><i></i>Kharcha</div></div>
+      <div class="tphone rv zr"><div class="phone"><img class="appf" data-th="rose" data-r="kharcha" alt="Kharcha screen" width="390" height="801" decoding="async" loading="lazy" src="shot-kharcha-rose.webp"></div><div class="tlabel"><i></i>Kharcha</div></div>
     </div>
     <div class="tstop" data-th="mint" style="--c:#7fdcb0">
       <div class="tnode"><span>9</span></div>
       <div class="tcopy"><div class="eyebrow rv">To-do &amp; reminders</div><h3 class="th rv d1">Nobody forgets <span class="grad">what matters.</span></h3><ul class="tl"><li class="rv d0"><svg class="i"><use href="#i-check"/></svg><span>To-dos, habits and reminders — assign to a family member, repeat daily or weekly.</span></li><li class="rv d1"><svg class="i"><use href="#i-check"/></svg><span>Pick “Alarm” and it rings full-screen on the lock screen, with Complete and Snooze.</span></li><li class="rv d2"><svg class="i"><use href="#i-check"/></svg><span>Reminders are spoken aloud with your name, and shared across the circle.</span></li></ul></div>
-      <div class="tphone rv zl"><div class="phone"><iframe class="appf" data-th="mint" title="To-do screen" loading="lazy" src="app/index.html?demo=1&amp;go=/todo&amp;theme=mint"></iframe><span class="tap">Tap to try</span></div><div class="tlabel"><i></i>To-do</div></div>
+      <div class="tphone rv zl"><div class="phone"><img class="appf" data-th="mint" data-r="todo" alt="To-do screen" width="390" height="801" decoding="async" loading="lazy" src="shot-todo-mint.webp"></div><div class="tlabel"><i></i>To-do</div></div>
     </div>
     <div class="tstop flip" data-th="ocean" style="--c:#7cc4f5">
       <div class="tnode"><span>10</span></div>
       <div class="tcopy"><div class="eyebrow rv">Timetable</div><h3 class="th rv d1">School days, <span class="grad">sorted.</span></h3><ul class="tl"><li class="rv d0"><svg class="i"><use href="#i-check"/></svg><span>A photo of a class timetable becomes a schedule you can edit.</span></li><li class="rv d1"><svg class="i"><use href="#i-check"/></svg><span>“What to pack” reminders the evening before, so the bag is always ready.</span></li></ul></div>
-      <div class="tphone rv zr"><div class="phone"><iframe class="appf" data-th="ocean" title="Timetable screen" loading="lazy" src="app/index.html?demo=1&amp;go=/timetable&amp;theme=ocean"></iframe><span class="tap">Tap to try</span></div><div class="tlabel"><i></i>Timetable</div></div>
+      <div class="tphone rv zr"><div class="phone"><img class="appf" data-th="ocean" data-r="timetable" alt="Timetable screen" width="390" height="801" decoding="async" loading="lazy" src="shot-timetable-ocean.webp"></div><div class="tlabel"><i></i>Timetable</div></div>
     </div>
     </div>
   </div>
@@ -773,7 +808,7 @@ main,footer{position:relative;z-index:1}
     <h2>This is <span class="g">Abhaya</span>, live.</h2>
     <p style="color:var(--dim);max-width:640px;margin:14px auto 0">Not a mock-up. These are the actual app screens running with sample family data. Scroll, tap and try them, then pick your colour.</p>
     <div class="swatches" id="swatches"><button class="sw on" data-t="violet" data-p="#c993dc" data-p2="#b36fd0" data-tint="#3b2147"><i style="background:#c993dc"></i>Violet</button><button class="sw" data-t="rose" data-p="#ff9fbf" data-p2="#ec7aa3" data-tint="#4a2236"><i style="background:#ff9fbf"></i>Rose</button><button class="sw" data-t="ocean" data-p="#7cc4f5" data-p2="#4fa8e6" data-tint="#1e3a52"><i style="background:#7cc4f5"></i>Ocean</button><button class="sw" data-t="mint" data-p="#7fdcb0" data-p2="#4fc48f" data-tint="#1f4030"><i style="background:#7fdcb0"></i>Mint</button><button class="sw" data-t="sunset" data-p="#ffc069" data-p2="#f59e3a" data-tint="#4a3317"><i style="background:#ffc069"></i>Sunset</button><button class="sw" data-t="night" data-p="#9db4ff" data-p2="#7b95f0" data-tint="#242e5c"><i style="background:#9db4ff"></i>Night</button></div>
-    <div class="demo-row"><figure class="rv"><div class="phone"><iframe class="appf" title="Live map" loading="lazy" src="app/index.html?demo=1&amp;go=/map&amp;theme=violet"></iframe></div><figcaption>Live map<small>Everyone on one map, with battery</small></figcaption></figure><figure class="rv"><div class="phone"><iframe class="appf" title="Places" loading="lazy" src="app/index.html?demo=1&amp;go=/places&amp;theme=violet"></iframe></div><figcaption>Places<small>Saved circles, alerts on arrive and leave</small></figcaption></figure><figure class="rv"><div class="phone"><iframe class="appf" title="History" loading="lazy" src="app/index.html?demo=1&amp;go=/history&amp;theme=violet"></iframe></div><figcaption>History<small>Replay any day, trip by trip</small></figcaption></figure><figure class="rv"><div class="phone"><iframe class="appf" title="Neer" loading="lazy" src="app/index.html?demo=1&amp;go=/neer&amp;theme=violet"></iframe></div><figcaption>Neer<small>Water tracker your family can see</small></figcaption></figure><figure class="rv"><div class="phone"><iframe class="appf" title="Calendar" loading="lazy" src="app/index.html?demo=1&amp;go=/calendar&amp;theme=violet"></iframe></div><figcaption>Calendar<small>Birthdays, festivals and plans</small></figcaption></figure><figure class="rv"><div class="phone"><iframe class="appf" title="Kharcha" loading="lazy" src="app/index.html?demo=1&amp;go=/kharcha&amp;theme=violet"></iframe></div><figcaption>Kharcha<small>Daily expenses in one place</small></figcaption></figure><figure class="rv"><div class="phone"><iframe class="appf" title="To-do" loading="lazy" src="app/index.html?demo=1&amp;go=/todo&amp;theme=violet"></iframe></div><figcaption>To-do<small>Shared tasks with reminders</small></figcaption></figure><figure class="rv"><div class="phone"><iframe class="appf" title="Timetable" loading="lazy" src="app/index.html?demo=1&amp;go=/timetable&amp;theme=violet"></iframe></div><figcaption>Timetable<small>Class schedule and bag reminders</small></figcaption></figure></div>
+    <div class="demo-row"><figure class="rv"><div class="phone"><img class="appf" data-th="violet" data-r="map" alt="Live map" width="390" height="801" decoding="async" loading="lazy" src="shot-map-violet.webp"></div><figcaption>Live map<small>Everyone on one map, with battery</small></figcaption></figure><figure class="rv"><div class="phone"><img class="appf" data-th="violet" data-r="places" alt="Places" width="390" height="801" decoding="async" loading="lazy" src="shot-places-violet.webp"></div><figcaption>Places<small>Saved circles, alerts on arrive and leave</small></figcaption></figure><figure class="rv"><div class="phone"><img class="appf" data-th="violet" data-r="history" alt="History" width="390" height="801" decoding="async" loading="lazy" src="shot-history-violet.webp"></div><figcaption>History<small>Replay any day, trip by trip</small></figcaption></figure><figure class="rv"><div class="phone"><img class="appf" data-th="violet" data-r="neer" alt="Neer" width="390" height="801" decoding="async" loading="lazy" src="shot-neer-violet.webp"></div><figcaption>Neer<small>Water tracker your family can see</small></figcaption></figure><figure class="rv"><div class="phone"><img class="appf" data-th="violet" data-r="calendar" alt="Calendar" width="390" height="801" decoding="async" loading="lazy" src="shot-calendar-violet.webp"></div><figcaption>Calendar<small>Birthdays, festivals and plans</small></figcaption></figure><figure class="rv"><div class="phone"><img class="appf" data-th="violet" data-r="kharcha" alt="Kharcha" width="390" height="801" decoding="async" loading="lazy" src="shot-kharcha-violet.webp"></div><figcaption>Kharcha<small>Daily expenses in one place</small></figcaption></figure><figure class="rv"><div class="phone"><img class="appf" data-th="violet" data-r="todo" alt="To-do" width="390" height="801" decoding="async" loading="lazy" src="shot-todo-violet.webp"></div><figcaption>To-do<small>Shared tasks with reminders</small></figcaption></figure><figure class="rv"><div class="phone"><img class="appf" data-th="violet" data-r="timetable" alt="Timetable" width="390" height="801" decoding="async" loading="lazy" src="shot-timetable-violet.webp"></div><figcaption>Timetable<small>Class schedule and bag reminders</small></figcaption></figure></div>
     <p class="demo-note">Sample data only: Aarav, Mom, Dad and Anaya are made-up names.</p>
   
   </div>
@@ -876,7 +911,7 @@ main,footer{position:relative;z-index:1}
   document.querySelectorAll('.phone').forEach(function(p){if(!p.querySelector('.appf'))return;var s=document.createElement('div');s.className='sbar';
     s.innerHTML='<b>9:41</b><span><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="5" y="5" width="3" height="6" rx=".8"/><rect x="10" y="2.5" width="3" height="8.5" rx=".8"/><rect x="15" y="0" width="3" height="11" rx=".8"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2"/><rect x="25" y="4" width="1.8" height="4" rx=".9" fill-opacity=".5"/></svg></span>';p.appendChild(s)});
   var root=document.documentElement.style, mode='mix', accent='violet';
-  var frames=[].slice.call(document.querySelectorAll('iframe.appf'));frames.forEach(function(f){if(!f.dataset.th)f.dataset.th='violet'});
+  var frames=[].slice.call(document.querySelectorAll('.appf'));frames.forEach(function(f){if(!f.dataset.th)f.dataset.th='violet';if(f.tagName==='IMG')f.dataset.ld=1});
   var dts=[].slice.call(document.querySelectorAll('.dt'));
 
   function setAccent(id){
@@ -887,7 +922,7 @@ main,footer{position:relative;z-index:1}
     var m=document.querySelector('meta[name=theme-color]');
   }
   function safeTop(f){try{f.contentDocument.documentElement.style.setProperty('--ion-safe-area-top','46px')}catch(e){}}
-  function post(f,t){try{f.contentWindow.postMessage({abhayaTheme:t},'*')}catch(e){}}
+  function post(f,t){if(f.tagName==='IMG'){var u='shot-'+f.dataset.r+'-'+t+'.webp';if(f.getAttribute('src')!==u)f.src=u;return}try{f.contentWindow.postMessage({abhayaTheme:t},'*')}catch(e){}}
   function frameTheme(f){return mode==='mix'?f.dataset.th:mode}
   function paint(f,t){if(f.parentNode)f.parentNode.style.setProperty('--pvd',(TH[t]||TH.violet)[2])}
   function pushFrames(){frames.forEach(function(f){paint(f,frameTheme(f));if(f.dataset.ld)post(f,frameTheme(f))})}
