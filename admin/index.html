@@ -298,6 +298,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.6 ui-monospace,SFMo
 <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></symbol>
+<symbol id="i-bug" viewBox="0 0 24 24"><rect x="7.5" y="7" width="9" height="12" rx="4.5"/><path d="M9.5 7a2.5 2.5 0 0 1 5 0M4 11h3.5M16.5 11H20M4.5 17H8M16 17h3.5M5 6l2.8 2.6M19 6l-2.8 2.6M12 11v8"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
 <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.5L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.5l1.7-2M20 20v-4.5h-4.5"/></symbol>
@@ -359,6 +360,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.6 ui-monospace,SFMo
     <button class="nav" data-v="alerts"><svg class="i"><use href="#i-bell"/></svg>Alerts<em id="nA"></em></button>
     <button class="nav" data-v="announce"><svg class="i"><use href="#i-mail"/></svg>Announce</button>
     <div class="navl" style="margin-top:12px">Data</div>
+    <button class="nav" data-v="bugs"><svg class="i"><use href="#i-bug"/></svg>Bugs</button>
     <button class="nav" data-v="tables"><svg class="i"><use href="#i-db"/></svg>Database</button>
     <button class="nav" data-v="privacy"><svg class="i"><use href="#i-lock"/></svg>Privacy &amp; access</button>
     <div class="sp"></div>
@@ -386,6 +388,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.6 ui-monospace,SFMo
     <button data-v="circles"><svg class="i"><use href="#i-circles"/></svg>Circles</button>
     <button data-v="alerts"><svg class="i"><use href="#i-bell"/></svg>Alerts</button>
     <button data-v="announce"><svg class="i"><use href="#i-mail"/></svg>Mail</button>
+    <button data-v="bugs"><svg class="i"><use href="#i-bug"/></svg>Bugs</button>
     <button data-v="tables"><svg class="i"><use href="#i-db"/></svg>Data</button>
     <button data-v="privacy"><svg class="i"><use href="#i-lock"/></svg>Privacy</button>
   </nav>
@@ -478,8 +481,8 @@ function start(){
 }
 
 /* ---------- shell ---------- */
-var TITLES={overview:'Overview',users:'Users',circles:'Circles',alerts:'Alerts',announce:'Announce',tables:'Database',privacy:'Privacy & access'};
-var SUBS={overview:'How Abhaya is doing right now',users:'Everyone who has an account',circles:'Family groups and who is in them',alerts:'What happened across all circles',announce:'Email everyone about an update',tables:'What is stored, and how much',privacy:'What this panel can and cannot see'};
+var TITLES={overview:'Overview',users:'Users',circles:'Circles',alerts:'Alerts',announce:'Announce',bugs:'Bugs',tables:'Database',privacy:'Privacy & access'};
+var SUBS={overview:'How Abhaya is doing right now',users:'Everyone who has an account',circles:'Family groups and who is in them',alerts:'What happened across all circles',announce:'Email everyone about an update',bugs:'Bug reports and errors sent by the app',tables:'What is stored, and how much',privacy:'What this panel can and cannot see'};
 qsa('[data-v]').forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
 $('refresh').onclick=function(){S.cache={};show(S.view,{keep:1})};
 function setLive(on){S.live=on;$('live').classList.toggle('on',on);clearInterval(S.timer);if(on)S.timer=setInterval(function(){if(S.view==='overview'||S.view==='alerts'){S.cache={};show(S.view,{silent:1})}},30000)}
@@ -494,7 +497,7 @@ function show(v,o){
   qsa('[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
   try{history.replaceState(null,'','#'+v+(DEMO?'':''))}catch(e){}
   if(!o.silent){$('view').innerHTML=skel(v);window.scrollTo(0,0)}
-  var f={overview:vOverview,users:vUsers,circles:vCircles,alerts:vAlerts,announce:vAnnounce,tables:vTables,privacy:vPrivacy}[v];
+  var f={overview:vOverview,users:vUsers,circles:vCircles,alerts:vAlerts,announce:vAnnounce,bugs:vBugs,tables:vTables,privacy:vPrivacy}[v];
   var rf=$('refresh');rf.classList.add('spin');
   Promise.resolve().then(f).then(function(html){if(my!==S.seq)return}).catch(function(e){if(my!==S.seq)return;
     var miss=e.code==='42883'||e.code==='PGRST202'||/Could not find the function|not found/i.test(e.message);
@@ -702,6 +705,37 @@ function alertDrawer(a){if(!a)return;var t=T(a.type);
   openDrawer('Alert','<div class="pf"><div class="av l" style="background:color-mix(in srgb,'+t[2]+' 18%,var(--panel2));font-size:30px;text-shadow:none">'+t[0]+'</div><div><h3>'+esc(a.title||t[1])+'</h3><p>'+esc(t[1])+'</p><span class="chip">'+esc(ago(a.created_at))+'</span></div></div>'+
    kv([['Who',esc(a.who||'')],['Circle',esc(a.circle||'')],['When',esc(dt(a.created_at)),'w'],['Push sent',a.push_sent?'Yes':'No'],['Type','<span class="mono">'+esc(a.type)+'</span>']])+
    '<div class="note">'+ico('lock')+'<div>Alert history shows <b>what</b> happened and <b>when</b>. Coordinates are never included.</div></div>')}
+
+/* ---------- bugs ---------- */
+function vBugs(){
+  var st={tag:'',days:7,shown:30};
+  function pj(m){try{return JSON.parse(m)}catch(e){return null}}
+  function bars(o){var ks=Object.keys(o||{}).sort(function(a,b){return o[b]-o[a]}).slice(0,6),mx=Math.max.apply(null,ks.map(function(k){return o[k]}).concat([1]));
+    return ks.length?ks.map(function(k){return '<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;gap:10px;font-size:13px"><span title="'+esc(k)+'" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(String(k).slice(0,70))+'</span><b>'+fmtN(o[k])+'</b></div><div style="height:6px;border-radius:4px;background:var(--panel3);margin-top:4px"><div style="height:6px;border-radius:4px;background:var(--a);width:'+Math.max(4,o[k]/mx*100)+'%"></div></div></div>'}).join(''):'<div class="empty" style="padding:18px">Nothing yet</div>'}
+  function load(){return rpc('admin_bugs',{p_tag:st.tag||null,p_days:st.days,p_limit:200}).then(function(o){
+    var rows=(o.rows||[]).map(function(r){var j=pj(r.msg)||{};return {created_at:r.created_at,tag:r.tag,device:r.device||'',screen:j.screen||'',user:j.user||'',text:j.note||j.text||j.kind||r.msg,recent:j.recent||null}});
+    var bt=o.by_tag||{},nb=bt['bug-report']||0,ne=bt['app-error']||0,no=Object.keys(bt).filter(function(t){return t!=='bug-report'&&t!=='app-error'}).reduce(function(a,t){return a+bt[t]},0);
+    var d14=o.by_day||[],mx=Math.max.apply(null,d14.map(function(d){return d.n}).concat([1]));
+    var kp=function(ic,k,l,v,s){return '<div class="card kpi c4" style="--k:'+k+'"><div class="kh"><span class="ib">'+ico(ic)+'</span>'+l+'</div><div class="kv">'+fmtN(v)+'</div><div class="ks">'+s+'</div></div>'};
+    function draw(){
+      var sl=rows.slice(0,st.shown);
+      var body=sl.map(function(r){var c=r.tag==='bug-report'?'bad':r.tag==='app-error'?'warn':'';
+        var t=esc(String(r.text).slice(0,160));
+        return '<div class="card" style="padding:12px 14px;margin-bottom:8px;border-radius:15px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="chip '+c+'" style="font-size:11.5px;padding:3px 10px">'+esc(r.tag)+'</span><b style="flex:1;min-width:180px;font-weight:600">'+t+'</b><span class="dim" style="font-size:12.5px">'+esc(ago(r.created_at))+'</span></div>'+
+        '<div class="dim" style="font-size:12.5px;margin-top:6px">'+esc(r.device.slice(0,40)||'unknown device')+(r.screen?' · screen '+esc(r.screen):'')+(r.user?' · user '+esc(r.user.slice(0,8)):'')+' · '+esc(dt(r.created_at))+'</div>'+
+        (r.recent?'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px">Recent events</summary><pre style="white-space:pre-wrap;font-size:12px;opacity:.85;margin:6px 0 0">'+esc(r.recent.join('\n'))+'</pre></details>':'')+'</div>'}).join('');
+      $('view').innerHTML='<div class="g12 kpis">'+kp('bug','var(--bad)','Bug reports',nb,'last '+st.days+' days')+kp('warn','var(--warn)','Auto errors',ne,'last '+st.days+' days')+kp('pulse','var(--sky)','Other logs',no,'GPS, diagnostics, reminders')+'</div>'+
+      '<div class="g12"><div class="card c12"><h3>Bugs and errors, last 14 days</h3><div style="display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:10px">'+(d14.length?d14.map(function(d){return '<div title="'+esc(d.day)+': '+d.n+'" style="flex:1;background:var(--a);border-radius:4px 4px 0 0;height:'+Math.max(4,d.n/mx*90)+'px"></div>'}).join(''):'<div class="empty">No data</div>')+'</div></div></div>'+
+      '<div class="g12"><div class="card c6"><h3>Top repeated errors</h3>'+bars((function(){var m={};(o.top_errors||[]).forEach(function(e){m[e.msg]=e.n});return m})())+'</div><div class="card c6"><h3>Devices with most issues</h3>'+bars(o.by_device)+'</div></div>'+
+      '<div class="tb"><span class="chip acc">Showing latest '+fmtN(rows.length)+'</span><div style="flex:1"></div><select id="bt" style="max-width:220px"><option value="">All log types</option>'+Object.keys(bt).map(function(t){return '<option '+(t===st.tag?'selected':'')+' value="'+esc(t)+'">'+esc(t)+' ('+bt[t]+')</option>'}).join('')+'</select><select id="bd" style="max-width:150px">'+[1,7,30,90].map(function(d){return '<option '+(d===st.days?'selected':'')+' value="'+d+'">last '+d+' days</option>'}).join('')+'</select><button class="btn" id="bcsv">'+ico('download','s')+'Export CSV</button></div>'+
+      (rows.length?body+(st.shown<rows.length?'<div class="pager" style="justify-content:center"><button class="btn" id="more">Show '+Math.min(30,rows.length-st.shown)+' more</button></div>':''):'<div class="card empty">'+ico('bug')+'<b>No logs here</b>Nothing was reported in this period.</div>');
+      $('bt').onchange=function(){st.tag=this.value;st.shown=30;load()};$('bd').onchange=function(){st.days=Number(this.value);st.shown=30;load()};
+      var m=$('more');if(m)m.onclick=function(){st.shown+=30;draw()};
+      $('bcsv').onclick=function(){csv(['created_at','tag','screen','text','device','user'],rows,'abhaya-bugs')}}
+    draw();
+  })}
+  return load();
+}
 
 /* ---------- database ---------- */
 function vTables(){
